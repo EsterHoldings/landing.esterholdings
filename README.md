@@ -76,11 +76,12 @@ Check out the [deployment documentation](https://nuxt.com/docs/getting-started/d
 
 ## Public support form
 
-Public support starts paused. The FAQ section directs visitors to the client cabinet while the form is paused.
+The support form sends a one-time email code before submitting a ticket. Deploy the API revision
+that supports email verification and enable `ESTER_PUBLIC_SUPPORT_ENABLED=true` before directing
+traffic to the new landing build. Set `NUXT_PUBLIC_LANDING_SUPPORT_ENABLED=false` to pause the
+landing form. The FAQ section directs visitors to the client cabinet while the form is paused.
 
-To reopen intake, configure a Cloudflare Turnstile widget for the landing hostnames. Set
-`NUXT_PUBLIC_SUPPORT_TURNSTILE_SITE_KEY` in the landing deployment environment and
-`ESTER_PUBLIC_SUPPORT_TURNSTILE_SECRET_KEY` in the API deployment's secret store. Enable
-`ESTER_PUBLIC_SUPPORT_ENABLED=true` on the API before enabling
-`NUXT_PUBLIC_LANDING_SUPPORT_ENABLED=true` on the landing. The form sends the `landing_support`
-challenge token with each request.
+For the optional Cloudflare Turnstile check on ticket submission, configure a widget for the
+landing hostnames. Set `NUXT_PUBLIC_SUPPORT_TURNSTILE_SITE_KEY` on the landing and
+`ESTER_PUBLIC_SUPPORT_TURNSTILE_SECRET_KEY` in the API deployment's secret store. The form
+sends a `landing_support` challenge token when the site key is configured.
