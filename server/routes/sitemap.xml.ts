@@ -1,3 +1,4 @@
+import { publicPathFromCanonical } from "~/utils/publicArticlePath.mjs";
 import {
   escapeXml,
   fetchLandingSeoPayload,
@@ -124,22 +125,6 @@ function articleSitemapUrl(
   return canonicalPath !== null
     ? `${siteUrl.replace(/\/+$/, "")}${canonicalPath}`
     : localizedLandingUrl(siteUrl, locale, `${publicPath}/${item.slug}`);
-}
-
-function publicPathFromCanonical(value: string | null | undefined): string | null {
-  const canonical = String(value || "").trim();
-  if (!canonical) return null;
-
-  if (canonical.startsWith("/")) {
-    return canonical;
-  }
-
-  try {
-    const url = new URL(canonical);
-    return `${url.pathname}${url.search}${url.hash}`;
-  } catch {
-    return null;
-  }
 }
 
 function uniqueUrls(items: Array<{ loc: string; lastmod: string }>): Array<{ loc: string; lastmod: string }> {
