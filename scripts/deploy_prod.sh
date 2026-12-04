@@ -72,7 +72,7 @@ log "Node: $(node --version)"
 log "Yarn: $("${yarn_command[@]}" --version)"
 
 log "Installing locked dependencies"
-"${yarn_command[@]}" install --frozen-lockfile --non-interactive --production=false
+"${yarn_command[@]}" install --frozen-lockfile --non-interactive --ignore-scripts --production=false
 
 log "Building Nuxt SSR application"
 "${yarn_command[@]}" build
