@@ -398,6 +398,24 @@
       "faqs__title": "FAQs",
       "faqs__dropzone_text": "Drag 'n' drop some files here, or click to select files",
       "faqs__dropzone_aria": "Upload file",
+      "faqs__status": {
+        "attachment_limits": "PNG, JPEG or PDF. Up to 5 files, 20 MB total.",
+        "attachments_invalid": "Choose supported files within the upload limits.",
+        "remove_attachments": "Remove attachments",
+        "files_selected": "{count} files selected",
+        "sending": "Sending…",
+        "sent": "Your request has been sent. We will reply by email.",
+        "incomplete": "Enter your name, email and message.",
+        "invalid": "Check your details and attachments, then try again.",
+        "verification_required": "Complete the security check and try again.",
+        "verification_failed": "The security check could not be completed.",
+        "retry_verification": "Retry security check",
+        "rate_limited": "Too many requests. Wait a few minutes before trying again.",
+        "unavailable": "The form is temporarily unavailable.",
+        "failed": "Unable to send your request. Please try again.",
+        "cabinet_support": "Online support is available in your client cabinet.",
+        "client_cabinet": "Client cabinet"
+      },
       "news_row__items": [
         {
           "title": "Bitcoin crashes 12% after SEC announces ban on stablecoins"
