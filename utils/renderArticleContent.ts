@@ -1,3 +1,5 @@
+import { sanitizeNewsHtml } from "./sanitizeNewsHtml.mjs";
+
 const ENTITY_DECODE_PASSES = 5;
 
 export function renderArticleContent(value: string | null | undefined): string {
@@ -5,7 +7,7 @@ export function renderArticleContent(value: string | null | undefined): string {
 
   if (!normalized) return "";
 
-  return looksLikeHtml(normalized) ? sanitizeLegacyHtml(normalized) : renderMarkdownLike(normalized);
+  return looksLikeHtml(normalized) ? sanitizeNewsHtml(normalized) : renderMarkdownLike(normalized);
 }
 
 export function decodeHtmlEntitiesDeep(value: string): string {
@@ -48,20 +50,6 @@ function looksLikeHtml(value: string): boolean {
   return /<\/?(p|div|span|br|h[1-6]|ul|ol|li|strong|b|em|i|a|img|blockquote|table|thead|tbody|tr|td|th|hr)\b/i.test(
     value
   );
-}
-
-function sanitizeLegacyHtml(value: string): string {
-  return value
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
-    .replace(/<(iframe|object|embed|link|meta|base)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
-    .replace(/<(iframe|object|embed|link|meta|base)\b[^>]*\/?>/gi, "")
-    .replace(/<\/?(html|head|body)\b[^>]*>/gi, "")
-    .replace(/\sstyle\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-    .replace(/\s(href|src)\s*=\s*(["'])\s*javascript:[\s\S]*?\2/gi, ' $1="#"')
-    .replace(/\s(href|src)\s*=\s*javascript:[^\s>]*/gi, ' $1="#"');
 }
 
 function renderMarkdownLike(value: string): string {
