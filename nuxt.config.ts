@@ -236,7 +236,7 @@ export default defineNuxtConfig({
       baseApi: process.env.NUXT_PUBLIC_BASE_API || "https://server.esterholdings.com/api/",
       baseUrl: process.env.NUXT_PUBLIC_BASE_URL || "https://server.esterholdings.com/",
       cabinetUrl: process.env.NUXT_PUBLIC_CABINET_URL || "https://my.esterholdings.com",
-      landingSupportEnabled: process.env.NUXT_PUBLIC_LANDING_SUPPORT_ENABLED === "true",
+      landingSupportEnabled: process.env.NUXT_PUBLIC_LANDING_SUPPORT_ENABLED !== "false",
       supportTurnstileSiteKey: process.env.NUXT_PUBLIC_SUPPORT_TURNSTILE_SITE_KEY || "",
       mt4QuotesSymbols:
         process.env.NUXT_PUBLIC_MT4_QUOTES_SYMBOLS ||

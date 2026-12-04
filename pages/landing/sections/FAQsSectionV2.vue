@@ -34,13 +34,61 @@
             required />
 
           <input
+            ref="emailInput"
             v-model="formData.email"
             class="form__input"
             type="email"
             :placeholder="t('landing.sections.faqs__form_placeholders.email')"
             autocomplete="email"
             maxlength="255"
+            :disabled="isRequestingCode || formState.isSubmitting"
             required />
+
+          <div class="form__email-verification">
+            <button
+              class="form__verify-button"
+              type="button"
+              :disabled="isRequestingCode || formState.isSubmitting || resendSeconds > 0"
+              @click="requestEmailCode">
+              {{ t(`landing.sections.faqs__status.${codeButtonLabel}`, { seconds: resendSeconds }) }}
+            </button>
+
+            <p
+              v-if="emailCodeStatus"
+              class="form__status"
+              :class="emailCodeStatus === 'code_sent' ? 'form__status--success' : 'form__status--error'"
+              role="status">
+              {{ t(`landing.sections.faqs__status.${emailCodeStatus}`) }}
+              <a
+                v-if="emailCodeStatus === 'unavailable' || emailCodeStatus === 'code_send_failed'"
+                class="form__text-button"
+                :href="cabinetLink('/auth/login')">
+                {{ t("landing.sections.faqs__status.client_cabinet") }}
+              </a>
+            </p>
+
+            <input
+              v-if="emailCodeExpiresAt"
+              ref="emailCodeInput"
+              v-model.trim="emailCode"
+              class="form__input"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              pattern="[0-9]{8}"
+              maxlength="8"
+              :placeholder="t('landing.sections.faqs__status.code_placeholder')"
+              :aria-label="t('landing.sections.faqs__status.code_placeholder')"
+              required />
+          </div>
+
+          <input
+            v-model="formData.website"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+            hidden />
 
           <textarea
             v-model="formData.description"
@@ -92,7 +140,7 @@
             {{ t(`landing.sections.faqs__status.${attachmentError}`) }}
           </p>
 
-          <div>
+          <div v-if="turnstileSiteKey">
             <div ref="verificationElement"></div>
             <p
               v-if="verificationFailed"
@@ -125,7 +173,7 @@
           <button
             class="form__btn"
             type="submit"
-            :disabled="formState.isSubmitting || !!attachmentError">
+            :disabled="formState.isSubmitting || isRequestingCode || !!attachmentError">
             {{
               t(formState.isSubmitting ? "landing.sections.faqs__status.sending" : "landing.sections.faqs__form_button")
             }}
@@ -150,7 +198,7 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, onMounted, ref, watch } from "vue";
+  import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
   import { useRuntimeConfig } from "nuxt/app";
   import { useI18n } from "vue-i18n";
   import { useLocalePath } from "~/.nuxt/imports";
@@ -170,6 +218,13 @@
     answer?: string;
   };
 
+  type EmailCodeTiming = { expires_in: number; resend_after: number };
+
+  type SupportRequestError = {
+    statusCode?: number;
+    data?: { code?: string; errors?: Record<string, unknown> };
+  };
+
   const props = withDefaults(
     defineProps<{
       limit?: number;
@@ -186,7 +241,7 @@
   const localePath = useLocalePath();
   const { cabinetLink } = useCabinetLink();
   const turnstileSiteKey = String(config.public.supportTurnstileSiteKey || "").trim();
-  const publicSupportEnabled = String(config.public.landingSupportEnabled) === "true" && turnstileSiteKey !== "";
+  const publicSupportEnabled = String(config.public.landingSupportEnabled) === "true";
   const supportPaused = ref(false);
   const {
     element: verificationElement,
@@ -201,13 +256,34 @@
   const maxFileCount = 5;
   const maxAttachmentBytes = 20 * 1024 * 1024;
 
-  const formData = ref({ name: "", email: "", description: "", files: [] as File[] });
+  const formData = ref({ name: "", email: "", description: "", website: "", files: [] as File[] });
   const formState = ref({
     isSubmitting: false,
     status: "",
   });
   const isDragging = ref(false);
   const fileInputRef = ref<HTMLInputElement | null>(null);
+  const emailInput = ref<HTMLInputElement | null>(null);
+  const emailCodeInput = ref<HTMLInputElement | null>(null);
+  const isRequestingCode = ref(false);
+  const emailCode = ref("");
+  const emailCodeStatus = ref("");
+  const emailCodeExpiresAt = ref(0);
+  const emailCodeResendAt = ref(0);
+  const clockTime = ref(0);
+  let clockInterval: ReturnType<typeof setInterval> | undefined;
+
+  const resendSeconds = computed(() => Math.max(0, Math.ceil((emailCodeResendAt.value - clockTime.value) / 1000)));
+  const codeButtonLabel = computed(() => {
+    if (isRequestingCode.value) return "sending_code";
+    if (resendSeconds.value > 0) return "resend_after";
+    return emailCodeExpiresAt.value ? "resend_code" : "send_code";
+  });
+  const supportHeaders = computed(() => ({
+    Accept: "application/json",
+    "X-Locale": locale.value,
+    "Accept-Language": locale.value,
+  }));
 
   const showHelpLink = computed(() => props.showHelpLink);
   const allFaqData = computed(() => (apiFaqData.value.length > 0 ? apiFaqData.value : faqData.value));
@@ -273,11 +349,7 @@
           locale: locale.value,
           limit: props.limit && props.limit > 0 ? props.limit : undefined,
         },
-        headers: {
-          Accept: "application/json",
-          "X-Locale": locale.value,
-          "Accept-Language": locale.value,
-        },
+        headers: supportHeaders.value,
       });
 
       const responseItems = Array.isArray(response) ? response : response?.data;
@@ -306,8 +378,84 @@
     if (fileInputRef.value) fileInputRef.value.value = "";
   };
 
+  const stopCooldownClock = () => {
+    if (clockInterval !== undefined) clearInterval(clockInterval);
+    clockInterval = undefined;
+  };
+
+  const clearEmailCode = () => {
+    stopCooldownClock();
+    emailCode.value = "";
+    emailCodeStatus.value = "";
+    emailCodeExpiresAt.value = 0;
+    emailCodeResendAt.value = 0;
+  };
+
+  const handleSupportPause = (failure: SupportRequestError) => {
+    if (failure.statusCode === 503 && failure.data?.code === "public_support_temporarily_unavailable") {
+      supportPaused.value = true;
+      stopCooldownClock();
+    }
+  };
+
+  const requestEmailCode = async () => {
+    if (isRequestingCode.value || formState.value.isSubmitting || resendSeconds.value > 0) return;
+    if (!emailInput.value?.reportValidity()) return;
+
+    const email = formData.value.email.trim();
+    isRequestingCode.value = true;
+    emailCodeStatus.value = "";
+    formState.value.status = "";
+
+    try {
+      const response = await $fetch<EmailCodeTiming | { data: EmailCodeTiming }>(
+        apiUrl("/public/support/email-verification"),
+        {
+          method: "POST",
+          retry: false,
+          headers: supportHeaders.value,
+          body: { email, locale: locale.value, website: formData.value.website },
+        }
+      );
+      const timing = "data" in response ? response.data : response;
+      if (!Number.isFinite(timing.expires_in) || timing.expires_in <= 0 || !Number.isFinite(timing.resend_after)) {
+        emailCodeStatus.value = "code_send_failed";
+        return;
+      }
+
+      clearEmailCode();
+      clockTime.value = Date.now();
+      emailCodeExpiresAt.value = clockTime.value + timing.expires_in * 1000;
+      emailCodeResendAt.value = clockTime.value + timing.resend_after * 1000;
+      emailCodeStatus.value = "code_sent";
+
+      clockInterval = setInterval(() => {
+        clockTime.value = Date.now();
+        if (!resendSeconds.value) stopCooldownClock();
+      }, 1000);
+
+      await nextTick();
+      emailCodeInput.value?.focus();
+    } catch (error) {
+      const failure = error as SupportRequestError;
+      handleSupportPause(failure);
+      const statuses: Record<number, string> = { 422: "invalid_email", 429: "rate_limited", 503: "unavailable" };
+      emailCodeStatus.value = statuses[failure.statusCode ?? 0] ?? "code_send_failed";
+    } finally {
+      isRequestingCode.value = false;
+    }
+  };
+
   const handleSubmit = async () => {
-    if (formState.value.isSubmitting || !publicSupportEnabled || supportPaused.value || attachmentError.value) return;
+    if (
+      formState.value.isSubmitting ||
+      isRequestingCode.value ||
+      !publicSupportEnabled ||
+      supportPaused.value ||
+      attachmentError.value
+    ) {
+      return;
+    }
 
     const name = formData.value.name.trim();
     const email = formData.value.email.trim();
@@ -317,7 +465,17 @@
       return;
     }
 
-    if (!verificationToken.value) {
+    if (!emailCodeExpiresAt.value) {
+      formState.value.status = "email_code_required";
+      return;
+    }
+
+    if (Date.now() >= emailCodeExpiresAt.value || !/^[0-9]{8}$/.test(emailCode.value)) {
+      formState.value.status = "invalid_email_code";
+      return;
+    }
+
+    if (turnstileSiteKey && !verificationToken.value) {
       formState.value.status = "verification_required";
       return;
     }
@@ -327,11 +485,13 @@
     const payload = new FormData();
     payload.append("name", name);
     payload.append("email", email);
+    payload.append("email_code", emailCode.value);
     payload.append("message", message);
     payload.append("locale", locale.value);
+    payload.append("website", formData.value.website);
     const pageUrl = window.location.origin + window.location.pathname;
     if (pageUrl.length <= 2048) payload.append("page_url", pageUrl);
-    payload.append("turnstile_token", verificationToken.value);
+    if (turnstileSiteKey) payload.append("turnstile_token", verificationToken.value);
     formData.value.files.forEach(file => payload.append("files[]", file));
 
     try {
@@ -339,38 +499,40 @@
         method: "POST",
         body: payload,
         retry: false,
-        headers: {
-          Accept: "application/json",
-          "X-Locale": locale.value,
-          "Accept-Language": locale.value,
-        },
+        headers: supportHeaders.value,
       });
 
-      formData.value = { name: "", email: "", description: "", files: [] };
+      formData.value = { name: "", email: "", description: "", website: "", files: [] };
       clearFiles();
       formState.value.status = "sent";
     } catch (error) {
-      const failure = error as { statusCode?: number; data?: { code?: string; errors?: Record<string, unknown> } };
-      if (failure.statusCode === 503 && failure.data?.code === "public_support_temporarily_unavailable") {
-        supportPaused.value = true;
-      }
-
+      const failure = error as SupportRequestError;
+      handleSupportPause(failure);
+      const errors = failure.data?.errors;
       const statuses: Record<number, string> = {
         413: "attachments_invalid",
-        422: failure.data?.errors?.turnstile_token ? "verification_required" : "invalid",
+        422: errors?.email_code ? "invalid_email_code" : errors?.turnstile_token ? "verification_required" : "invalid",
         429: "rate_limited",
         503: "unavailable",
       };
-      formState.value.status = statuses[failure.statusCode ?? 0] ?? "failed";
+      if (failure.statusCode === 422 && errors?.email) {
+        clearEmailCode();
+        emailCodeStatus.value = "invalid_email";
+      } else {
+        formState.value.status = statuses[failure.statusCode ?? 0] ?? "failed";
+      }
     } finally {
       formState.value.isSubmitting = false;
-      if (!supportPaused.value) void resetVerification();
+      if (turnstileSiteKey && !supportPaused.value) void resetVerification();
     }
   };
 
   watch(locale, () => {
     loadFaqData();
   });
+
+  watch(() => formData.value.email, clearEmailCode);
+  onBeforeUnmount(stopCooldownClock);
 
   onMounted(() => {
     loadFaqData();
@@ -575,6 +737,31 @@
       color: var(--landing-text-secondary);
       font-size: 14px;
       line-height: 1.302;
+    }
+
+    &__email-verification {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    &__verify-button {
+      padding: 10px 16px;
+      border: 1px solid var(--landing-border);
+      border-radius: 12px;
+      color: var(--landing-text-strong);
+      font-weight: 600;
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        border-color: var(--landing-accent);
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.65;
+      }
     }
 
     &__text-button {
