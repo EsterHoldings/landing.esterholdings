@@ -73,3 +73,14 @@ bun run preview
 ```
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+
+## Public support form
+
+Public support starts paused. The FAQ section directs visitors to the client cabinet while the form is paused.
+
+To reopen intake, configure a Cloudflare Turnstile widget for the landing hostnames. Set
+`NUXT_PUBLIC_SUPPORT_TURNSTILE_SITE_KEY` in the landing deployment environment and
+`ESTER_PUBLIC_SUPPORT_TURNSTILE_SECRET_KEY` in the API deployment's secret store. Enable
+`ESTER_PUBLIC_SUPPORT_ENABLED=true` on the API before enabling
+`NUXT_PUBLIC_LANDING_SUPPORT_ENABLED=true` on the landing. The form sends the `landing_support`
+challenge token with each request.

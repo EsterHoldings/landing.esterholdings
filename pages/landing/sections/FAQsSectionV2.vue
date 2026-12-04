@@ -30,6 +30,7 @@
             type="text"
             :placeholder="t('landing.sections.faqs__form_placeholders.name')"
             autocomplete="name"
+            maxlength="120"
             required />
 
           <input
@@ -38,12 +39,14 @@
             type="email"
             :placeholder="t('landing.sections.faqs__form_placeholders.email')"
             autocomplete="email"
+            maxlength="255"
             required />
 
           <textarea
             v-model="formData.description"
             class="form__textarea"
             :placeholder="t('landing.sections.faqs__form_placeholders.description')"
+            maxlength="10000"
             required />
 
           <div
@@ -57,13 +60,16 @@
             @dragover.prevent="isDragging = true"
             @dragleave.prevent="isDragging = false"
             @drop.prevent="onDrop">
-            <span>{{ t("landing.sections.faqs__dropzone_text") }}</span>
+            <span>
+              {{ t("landing.sections.faqs__dropzone_text") }}
+              {{ t("landing.sections.faqs__status.attachment_limits") }}
+            </span>
             <input
               ref="fileInputRef"
               type="file"
               class="form__file-input"
               multiple
-              accept="image/png,image/jpeg,application/pdf"
+              :accept="attachmentTypes.join(',')"
               @change="onFileSelect" />
           </div>
 
@@ -71,20 +77,58 @@
             v-if="selectedFilesLabel"
             class="form__files">
             {{ selectedFilesLabel }}
+            <button
+              class="form__text-button"
+              type="button"
+              @click="clearFiles">
+              {{ t("landing.sections.faqs__status.remove_attachments") }}
+            </button>
           </div>
 
           <p
-            v-if="formState.message"
+            v-if="attachmentError"
+            class="form__status form__status--error"
+            role="alert">
+            {{ t(`landing.sections.faqs__status.${attachmentError}`) }}
+          </p>
+
+          <div>
+            <div ref="verificationElement"></div>
+            <p
+              v-if="verificationFailed"
+              class="form__status form__status--error"
+              role="alert">
+              {{ t("landing.sections.faqs__status.verification_failed") }}
+              <button
+                class="form__text-button"
+                type="button"
+                @click="resetVerification">
+                {{ t("landing.sections.faqs__status.retry_verification") }}
+              </button>
+            </p>
+          </div>
+
+          <p
+            v-if="formState.status"
             class="form__status"
-            :class="`form__status--${formState.type}`">
-            {{ formState.message }}
+            :class="formState.status === 'sent' ? 'form__status--success' : 'form__status--error'"
+            role="status">
+            {{ t(`landing.sections.faqs__status.${formState.status}`) }}
+            <a
+              v-if="formState.status === 'unavailable' || formState.status === 'failed'"
+              class="form__text-button"
+              :href="cabinetLink('/auth/login')">
+              {{ t("landing.sections.faqs__status.client_cabinet") }}
+            </a>
           </p>
 
           <button
             class="form__btn"
             type="submit"
-            :disabled="formState.isSubmitting">
-            {{ formState.isSubmitting ? submitLoadingText : t("landing.sections.faqs__form_button") }}
+            :disabled="formState.isSubmitting || !!attachmentError">
+            {{
+              t(formState.isSubmitting ? "landing.sections.faqs__status.sending" : "landing.sections.faqs__form_button")
+            }}
           </button>
         </form>
         <aside
@@ -92,12 +136,12 @@
           class="form">
           <div class="form__header">
             <h3>{{ t("landing.sections.faqs__form_title") }}</h3>
-            <p>Online support is available in your client cabinet.</p>
+            <p>{{ t("landing.sections.faqs__status.cabinet_support") }}</p>
           </div>
           <a
             class="form__btn"
             :href="cabinetLink('/auth/login')">
-            Client cabinet
+            {{ t("landing.sections.faqs__status.client_cabinet") }}
           </a>
         </aside>
       </div>
@@ -109,11 +153,11 @@
   import { computed, onMounted, ref, watch } from "vue";
   import { useRuntimeConfig } from "nuxt/app";
   import { useI18n } from "vue-i18n";
-  import { useRoute } from "vue-router";
   import { useLocalePath } from "~/.nuxt/imports";
   import UiContainer from "~/components/ui/UiContainer.vue";
   import TheFaqAccordion from "~/components/block/TheFaqAccordion.vue";
   import { useCabinetLink } from "~/composables/useCabinetLink";
+  import { useSupportTurnstile } from "~/composables/useSupportTurnstile";
 
   type FaqAccordionItem = {
     title: string;
@@ -139,21 +183,28 @@
 
   const { t, tm, locale } = useI18n();
   const config = useRuntimeConfig();
-  const route = useRoute();
   const localePath = useLocalePath();
   const { cabinetLink } = useCabinetLink();
-  const publicSupportEnabled = computed(() => String(config.public.landingSupportEnabled) === "true");
+  const turnstileSiteKey = String(config.public.supportTurnstileSiteKey || "").trim();
+  const publicSupportEnabled = String(config.public.landingSupportEnabled) === "true" && turnstileSiteKey !== "";
   const supportPaused = ref(false);
+  const {
+    element: verificationElement,
+    token: verificationToken,
+    failed: verificationFailed,
+    reset: resetVerification,
+  } = useSupportTurnstile(turnstileSiteKey);
 
   const faqData = ref<FaqAccordionItem[]>([]);
   const apiFaqData = ref<FaqAccordionItem[]>([]);
-  const submitLoadingText = "Sending...";
+  const attachmentTypes = ["image/png", "image/jpeg", "application/pdf"];
+  const maxFileCount = 5;
+  const maxAttachmentBytes = 20 * 1024 * 1024;
 
   const formData = ref({ name: "", email: "", description: "", files: [] as File[] });
   const formState = ref({
     isSubmitting: false,
-    type: "idle" as "idle" | "success" | "error",
-    message: "",
+    status: "",
   });
   const isDragging = ref(false);
   const fileInputRef = ref<HTMLInputElement | null>(null);
@@ -167,9 +218,21 @@
   const selectedFilesLabel = computed(() => {
     const files = formData.value.files;
     if (files.length === 0) return "";
-    if (files.length === 1) return files[0].name;
+    if (files.length === 1) return files[0]?.name;
 
-    return `${files.length} files selected`;
+    return t("landing.sections.faqs__status.files_selected", { count: files.length });
+  });
+  const attachmentError = computed(() => {
+    const files = formData.value.files;
+    if (
+      files.length > maxFileCount ||
+      files.reduce((total, file) => total + file.size, 0) > maxAttachmentBytes ||
+      files.some(file => file.type && !attachmentTypes.includes(file.type))
+    ) {
+      return "attachments_invalid";
+    }
+
+    return "";
   });
 
   const apiUrl = (path: string) => {
@@ -235,37 +298,47 @@
   const onDrop = (e: DragEvent) => {
     isDragging.value = false;
     formData.value.files = Array.from(e.dataTransfer?.files ?? []);
+    if (fileInputRef.value) fileInputRef.value.value = "";
   };
 
-  const resetForm = () => {
-    formData.value = { name: "", email: "", description: "", files: [] };
-    if (fileInputRef.value) {
-      fileInputRef.value.value = "";
-    }
+  const clearFiles = () => {
+    formData.value.files = [];
+    if (fileInputRef.value) fileInputRef.value.value = "";
   };
 
   const handleSubmit = async () => {
-    if (formState.value.isSubmitting || !publicSupportEnabled.value || supportPaused.value) return;
+    if (formState.value.isSubmitting || !publicSupportEnabled || supportPaused.value || attachmentError.value) return;
 
-    formState.value = { isSubmitting: true, type: "idle", message: "" };
+    const name = formData.value.name.trim();
+    const email = formData.value.email.trim();
+    const message = formData.value.description.trim();
+    if (!name || !email || !message) {
+      formState.value.status = "incomplete";
+      return;
+    }
+
+    if (!verificationToken.value) {
+      formState.value.status = "verification_required";
+      return;
+    }
+
+    formState.value = { isSubmitting: true, status: "" };
 
     const payload = new FormData();
-    payload.append("name", formData.value.name.trim());
-    payload.append("email", formData.value.email.trim());
-    payload.append("message", formData.value.description.trim());
+    payload.append("name", name);
+    payload.append("email", email);
+    payload.append("message", message);
     payload.append("locale", locale.value);
-    if (typeof window !== "undefined") {
-      payload.append("page_url", window.location.origin + window.location.pathname);
-    } else {
-      payload.append("page_url", route.path);
-    }
+    const pageUrl = window.location.origin + window.location.pathname;
+    if (pageUrl.length <= 2048) payload.append("page_url", pageUrl);
+    payload.append("turnstile_token", verificationToken.value);
     formData.value.files.forEach(file => payload.append("files[]", file));
 
     try {
       await $fetch(apiUrl("/public/support/tickets"), {
         method: "POST",
-        retry: 0,
         body: payload,
+        retry: false,
         headers: {
           Accept: "application/json",
           "X-Locale": locale.value,
@@ -273,25 +346,25 @@
         },
       });
 
-      resetForm();
-      formState.value = {
-        isSubmitting: false,
-        type: "success",
-        message: "Your request has been sent. We will reply by email.",
-      };
+      formData.value = { name: "", email: "", description: "", files: [] };
+      clearFiles();
+      formState.value.status = "sent";
     } catch (error) {
-      if (
-        (error as { statusCode?: number; data?: { code?: string } })?.statusCode === 503 &&
-        (error as { data?: { code?: string } })?.data?.code === "public_support_temporarily_unavailable"
-      ) {
+      const failure = error as { statusCode?: number; data?: { code?: string; errors?: Record<string, unknown> } };
+      if (failure.statusCode === 503 && failure.data?.code === "public_support_temporarily_unavailable") {
         supportPaused.value = true;
-        resetForm();
       }
-      formState.value = {
-        isSubmitting: false,
-        type: "error",
-        message: "Unable to send your request. Please try again.",
+
+      const statuses: Record<number, string> = {
+        413: "attachments_invalid",
+        422: failure.data?.errors?.turnstile_token ? "verification_required" : "invalid",
+        429: "rate_limited",
+        503: "unavailable",
       };
+      formState.value.status = statuses[failure.statusCode ?? 0] ?? "failed";
+    } finally {
+      formState.value.isSubmitting = false;
+      if (!supportPaused.value) void resetVerification();
     }
   };
 
@@ -504,6 +577,13 @@
       line-height: 1.302;
     }
 
+    &__text-button {
+      margin-inline-start: 0.25rem;
+      color: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
     &__status {
       margin: -4px 0 0;
       font-size: 14px;
@@ -520,12 +600,17 @@
     }
 
     &__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       width: 170px;
       height: 53px;
+      padding-inline: 12px;
       background: var(--landing-accent);
       color: var(--landing-on-accent);
       font-size: 16px;
       font-weight: 700;
+      text-align: center;
       border: none;
       border-radius: 12px;
       cursor: pointer;
