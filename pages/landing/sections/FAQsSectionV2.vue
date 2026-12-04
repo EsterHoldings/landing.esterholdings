@@ -16,6 +16,7 @@
         </div>
 
         <form
+          v-if="publicSupportEnabled && !supportPaused"
           class="form"
           @submit.prevent="handleSubmit">
           <div class="form__header">
@@ -86,6 +87,19 @@
             {{ formState.isSubmitting ? submitLoadingText : t("landing.sections.faqs__form_button") }}
           </button>
         </form>
+        <aside
+          v-else
+          class="form">
+          <div class="form__header">
+            <h3>{{ t("landing.sections.faqs__form_title") }}</h3>
+            <p>Online support is available in your client cabinet.</p>
+          </div>
+          <a
+            class="form__btn"
+            :href="cabinetLink('/auth/login')">
+            Client cabinet
+          </a>
+        </aside>
       </div>
     </UiContainer>
   </section>
@@ -99,6 +113,7 @@
   import { useLocalePath } from "~/.nuxt/imports";
   import UiContainer from "~/components/ui/UiContainer.vue";
   import TheFaqAccordion from "~/components/block/TheFaqAccordion.vue";
+  import { useCabinetLink } from "~/composables/useCabinetLink";
 
   type FaqAccordionItem = {
     title: string;
@@ -126,6 +141,9 @@
   const config = useRuntimeConfig();
   const route = useRoute();
   const localePath = useLocalePath();
+  const { cabinetLink } = useCabinetLink();
+  const publicSupportEnabled = computed(() => String(config.public.landingSupportEnabled) === "true");
+  const supportPaused = ref(false);
 
   const faqData = ref<FaqAccordionItem[]>([]);
   const apiFaqData = ref<FaqAccordionItem[]>([]);
@@ -227,7 +245,7 @@
   };
 
   const handleSubmit = async () => {
-    if (formState.value.isSubmitting) return;
+    if (formState.value.isSubmitting || !publicSupportEnabled.value || supportPaused.value) return;
 
     formState.value = { isSubmitting: true, type: "idle", message: "" };
 
@@ -237,15 +255,16 @@
     payload.append("message", formData.value.description.trim());
     payload.append("locale", locale.value);
     if (typeof window !== "undefined") {
-      payload.append("page_url", window.location.href);
+      payload.append("page_url", window.location.origin + window.location.pathname);
     } else {
-      payload.append("page_url", route.fullPath);
+      payload.append("page_url", route.path);
     }
     formData.value.files.forEach(file => payload.append("files[]", file));
 
     try {
       await $fetch(apiUrl("/public/support/tickets"), {
         method: "POST",
+        retry: 0,
         body: payload,
         headers: {
           Accept: "application/json",
@@ -260,7 +279,14 @@
         type: "success",
         message: "Your request has been sent. We will reply by email.",
       };
-    } catch {
+    } catch (error) {
+      if (
+        (error as { statusCode?: number; data?: { code?: string } })?.statusCode === 503 &&
+        (error as { data?: { code?: string } })?.data?.code === "public_support_temporarily_unavailable"
+      ) {
+        supportPaused.value = true;
+        resetForm();
+      }
       formState.value = {
         isSubmitting: false,
         type: "error",

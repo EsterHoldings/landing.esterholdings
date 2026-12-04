@@ -59,9 +59,14 @@ jobs:
 
             cd "$APP_DIR"
 
-            if [ -n "$(git status --porcelain --untracked-files=no -- . ':(exclude).env')" ]; then
+            deploy_git() {
+              git -c core.hooksPath=/dev/null -c core.fsmonitor=false "$@"
+            }
+
+            tracked_changes="$(deploy_git status --porcelain --untracked-files=no -- . ':(exclude).env')"
+            if [ -n "$tracked_changes" ]; then
               echo "Production checkout contains tracked local changes. Deployment stopped to avoid overwriting them."
-              git status --short
+              deploy_git status --short
               exit 1
             fi
 
@@ -82,20 +87,20 @@ jobs:
               cp -a "$APP_DIR/.env" "$env_backup_dir/.env"
             fi
 
-            git fetch --prune origin \
+            deploy_git fetch --prune origin \
               "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
-            remote_head="$(git rev-parse --verify "origin/$BRANCH^{commit}")"
-            current_head="$(git rev-parse --verify HEAD)"
+            remote_head="$(deploy_git rev-parse --verify "origin/$BRANCH^{commit}")"
+            current_head="$(deploy_git rev-parse --verify HEAD)"
 
             if [ "$current_head" != "$remote_head" ] &&
-              ! git merge-base --is-ancestor "$current_head" "$remote_head"; then
+              ! deploy_git merge-base --is-ancestor "$current_head" "$remote_head"; then
               backup_ref="refs/deploy-backups/$BRANCH/$(date -u +%Y%m%d%H%M%S)"
-              git update-ref "$backup_ref" "$current_head"
+              deploy_git update-ref "$backup_ref" "$current_head"
               echo "Saved diverged production HEAD $current_head to $backup_ref"
             fi
 
-            git checkout -B "$BRANCH" "$remote_head"
-            echo "Deploying commit $(git rev-parse --short HEAD)"
+            deploy_git checkout --no-overwrite-ignore -B "$BRANCH" "$remote_head"
+            echo "Deploying commit $(deploy_git rev-parse --short HEAD)"
 
             deploy_script="$APP_DIR/scripts/deploy_prod.sh"
 

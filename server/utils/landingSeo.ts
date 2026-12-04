@@ -15,9 +15,13 @@ type LandingSeoPayload = {
   generated_at?: string | null;
 };
 
+export const LANDING_SEO_UPSTREAM_TIMEOUT_MS = 3_500;
+
 export async function fetchLandingSeoPayload(apiBase: string): Promise<LandingSeoPayload> {
   try {
     const response = await $fetch<{ data?: LandingSeoPayload }>(`${apiBase.replace(/\/+$/, "")}/landing/seo`, {
+      timeout: LANDING_SEO_UPSTREAM_TIMEOUT_MS,
+      retry: 0,
       headers: {
         Accept: "application/json",
       },

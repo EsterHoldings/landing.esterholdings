@@ -38,6 +38,9 @@ trap on_error ERR
 [ -f "$APP_DIR/yarn.lock" ] || fail "yarn.lock was not found in $APP_DIR"
 [ -w "$APP_DIR" ] || fail "User $(id -un) cannot write to $APP_DIR"
 
+command -v python3 >/dev/null 2>&1 || fail "Python 3 was not found for checkout preflight"
+python3 "$APP_DIR/scripts/check_deploy_checkout.py" "$APP_DIR"
+
 if [ -d "$NODE_BIN_DIR" ]; then
   export PATH="$NODE_BIN_DIR:$PATH"
 fi
@@ -67,7 +70,7 @@ fi
 
 cd "$APP_DIR"
 
-log "Commit: $(git rev-parse --short HEAD)"
+log "Commit: $(git -c core.hooksPath=/dev/null -c core.fsmonitor=false rev-parse --short HEAD)"
 log "Node: $(node --version)"
 log "Yarn: $("${yarn_command[@]}" --version)"
 

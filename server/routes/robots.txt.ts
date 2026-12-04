@@ -32,6 +32,7 @@ export default defineCachedEventHandler(
     return lines.join("\n");
   },
   {
+    getKey: () => "site",
     maxAge: 300,
     name: "landing-robots",
   }

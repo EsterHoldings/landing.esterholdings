@@ -1,6 +1,7 @@
 import {
   escapeXml,
   fetchLandingSeoPayload,
+  LANDING_SEO_UPSTREAM_TIMEOUT_MS,
   localizedLandingUrl,
   normalizedSiteUrl,
   pageAllowsIndexing,
@@ -55,6 +56,7 @@ export default defineCachedEventHandler(
     return xml;
   },
   {
+    getKey: () => "site",
     maxAge: 300,
     name: "landing-sitemap",
   }
@@ -65,7 +67,8 @@ async function loadArticleUrls(
   siteUrl: string,
   locales: string[]
 ): Promise<Array<{ loc: string; lastmod: string }>> {
-  const tasks = locales.flatMap(locale => [
+  const boundedLocales = [...new Set(locales)].slice(0, 20);
+  const tasks = boundedLocales.flatMap(locale => [
     loadArticleTypeUrls(apiBase, siteUrl, locale, "news", "/news"),
     loadArticleTypeUrls(apiBase, siteUrl, locale, "trader-blog", "/trader-blog"),
   ]);
@@ -83,6 +86,8 @@ async function loadArticleTypeUrls(
 ): Promise<Array<{ loc: string; lastmod: string }>> {
   try {
     const response = await $fetch<NewsListResponse>(`${apiBase.replace(/\/+$/, "")}/${apiPath}`, {
+      timeout: LANDING_SEO_UPSTREAM_TIMEOUT_MS,
+      retry: 0,
       query: {
         locale,
         page: 1,
