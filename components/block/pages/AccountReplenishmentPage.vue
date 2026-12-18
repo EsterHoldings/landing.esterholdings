@@ -352,6 +352,224 @@
         ],
       },
     },
+    pl: {
+      hero: {
+        eyebrow: "Warunki obrotu",
+        title: "Zasilenie konta",
+        text: "Funkcjonowanie konta handlowego z panelu klienta poprzez obsługiwane szyny kryptograficzne. Stara zasada pozostaje: Ester nie pobiera prowizji od wpłat brokerskich, podczas gdy opłaty sieciowe blockchain mogą mieć zastosowanie.",
+        imageAlt: "Interfejs płatniczy do uzupełniania konta Ester",
+        badges: [
+          { icon: "porcent.svg", text: "0% prowizji brokera od wpłat" },
+          { icon: "crypto.svg", text: "4 metody kryptograficzne" },
+          { icon: "web.svg", text: "Status w panelu klienta" },
+        ],
+      },
+      benefitsLabel: "Świadczenia z tytułu uzupełnienia rachunku",
+      benefits: [
+        {
+          icon: "percentage.svg",
+          title: "Komisja brokerska",
+          text: "Depozyty są akceptowane bez prowizji brokerskiej Ester; opłaty sieciowe zależą od wybranego łańcucha.",
+        },
+        {
+          icon: "usd-circle.svg",
+          title: "Minimalna kwota",
+          text: "Standardowe minimum jest pokazane w panelu klienta; USDC może zacząć od 3 USD w bieżącym formularzu wpłaty.",
+        },
+        {
+          icon: "shield-trust.svg",
+          title: "Szybka weryfikacja",
+          text: "Dane profilowe i status zgodności mogą mieć wpływ na to, czy wymagany jest przegląd finansowy przed uznaniem.",
+        },
+      ],
+      methods: {
+        eyebrow: "Dostępne metody płatności",
+        title: "Użyj tylko metod kryptograficznych, które istnieją w panelu klienta",
+        text: "Strona płatności generuje dokładną fakturę, kwotę i instrukcje sieci. Nie wysyłaj środków za pośrednictwem innej sieci.",
+        labels: {
+          network: "Sieć",
+          asset: "Asset",
+          crediting: "Kredyty",
+        },
+        items: [
+          {
+            name: "USDT TRC- 20",
+            asset: "USDT",
+            network: "TRON / TRC20",
+            crediting: "Po potwierdzeniu blockchain i weryfikacji faktury",
+            note: "Użyj tylko portfela TRC20 i adresu wygenerowanego w panelu klienta.",
+          },
+          {
+            name: "USDT ERC- 20",
+            asset: "USDT",
+            network: "Ethereum / ERC20",
+            crediting: "Po potwierdzeniu blockchain i weryfikacji faktury",
+            note: "Transfery ERC20 należy przesyłać wyłącznie na adres Ethereum z faktury.",
+          },
+          {
+            name: "USDC",
+            asset: "USDC",
+            network: "Sieć pokazana na fakturze",
+            crediting: "Po potwierdzeniu blockchain i weryfikacji faktury",
+            note: "Postępuj zgodnie ze stroną płatności dokładnie; aktywna sieć USDC jest zdefiniowana przez panel klienta.",
+          },
+          {
+            name: "BTC",
+            asset: "BTC",
+            network: "Bitcoin",
+            crediting: "Po potwierdzeniu Bitcoin i weryfikacji faktury",
+            note: "Wyślij BTC tylko na wygenerowany adres Bitcoin.",
+          },
+        ],
+      },
+      flow: {
+        eyebrow: "Proces wpłaty",
+        title: "Od pustego salda do uznanego funduszu",
+        text: "Wpłata jest tworzony przez klienta w panelu klienta; transfer blockchain jest następnie dopasowany do faktury i bilansu handlowego.",
+        steps: [
+          {
+            title: "Utwórz lub zaloguj się do panelu klienta",
+            text: "Otwórz panel klienta klienta, wybierz konto handlowe i upewnij się, że dane profilu są poprawne.",
+          },
+          {
+            title: "Wybierz metodę crypto",
+            text: "Wybierz USDT TRC- 20, USDT ERC- 20, USDC lub BTC i wprowadź kwotę w USD.",
+          },
+          {
+            title: "Otwórz wygenerowaną fakturę",
+            text: "Panel klienta tworzy stronę płatności z dokładnym adresem portfela, instrukcją sieci i kwoty.",
+          },
+          {
+            title: "Wyślij przelew",
+            text: "Transfer środków z portfela i zachować hasz transakcji do czasu wpłaty wpłaty.",
+          },
+          {
+            title: "Czekaj na uznanie.",
+            text: "Po potwierdzeniu sieci i kontroli finansowania, status wpłaty uaktualnia się w panelu klienta.",
+          },
+        ],
+      },
+      details: {
+        eyebrow: "Ważne szczegóły",
+        title: "Sprawdź te punkty przed wysłaniem krypto",
+        actionText: "Otwórz wpłatę w panelu klienta",
+        items: [
+          "Transfer przesyłany przez niewłaściwą sieć może zostać opóźniony lub utracony.",
+          "Opłaty za łańcuch blokujący są płacone wewnątrz wybranej sieci i nie są kontrolowane przez Ester.",
+          "Przegląd finansowy może być wymagany w zależności od statusu rachunku, kwoty lub kontroli zgodności.",
+          "Zachowaj hasz transakcji i potwierdzenie płatności do czasu aktualizacji salda.",
+        ],
+      },
+    },
+    ro: {
+      hero: {
+        eyebrow: "Condiții de tranzacționare",
+        title: "Alimentarea contului",
+        text: "Să finanțeze un cont de tranzacționare de la cabinet prin intermediul șinelor cripto sprijinite. Vechea regulă rămâne: Ester nu percepe un comision de depozit broker, în timp ce taxele de rețea blockchain se pot aplica.",
+        imageAlt: "Interfața de plată Cripto de realimentare a contului Ester",
+        badges: [
+          { icon: "porcent.svg", text: "0% comision de broker pentru depuneri" },
+          { icon: "crypto.svg", text: "4 metode de cripto" },
+          { icon: "web.svg", text: "Starea în cabinet" },
+        ],
+      },
+      benefitsLabel: "Beneficii de realimentare a conturilor",
+      benefits: [
+        {
+          icon: "percentage.svg",
+          title: "Comisioane de brokeraj",
+          text: "Depozitele sunt acceptate fără comision broker Ester; taxele de rețea depind de lanțul selectat.",
+        },
+        {
+          icon: "usd-circle.svg",
+          title: "Suma minimă",
+          text: "Minimul standard este afișat în cabinet; USDC poate începe de la 3 USD în formularul curent de depunere.",
+        },
+        {
+          icon: "shield-trust.svg",
+          title: "Verificarea rapidă",
+          text: "Datele de profil și statutul de conformitate pot afecta necesitatea revizuirii finanțelor înainte de creditare.",
+        },
+      ],
+      methods: {
+        eyebrow: "Metode de plată disponibile",
+        title: "Utilizați numai metodele cripto care există în portalul clientului",
+        text: "Pagina de plată generează factura exactă, suma și instrucțiunile de rețea. Nu trimite fonduri printr-o rețea diferită.",
+        labels: {
+          network: "Rețea",
+          asset: "Asset",
+          crediting: "Credite",
+        },
+        items: [
+          {
+            name: "USDT TRC-20",
+            asset: "USDT",
+            network: "TRON / TRC20",
+            crediting: "După confirmarea blockchain și revizuirea facturii",
+            note: "Utilizați doar un portofel TRC20 și adresa generată în portalul clientului.",
+          },
+          {
+            name: "USDT ERC-20",
+            asset: "USDT",
+            network: "Ethereum / ERC20",
+            crediting: "După confirmarea blockchain și revizuirea facturii",
+            note: "Transferurile ERC20 trebuie trimise numai la adresa Ethereum din factură.",
+          },
+          {
+            name: "USDC",
+            asset: "USDC",
+            network: "Rețea afișată în factură",
+            crediting: "După confirmarea blockchain și revizuirea facturii",
+            note: "Urmăriți pagina de plată exact; rețeaua activă USDC este definită de cabinet.",
+          },
+          {
+            name: "BTC",
+            asset: "BTC",
+            network: "Bitcoin",
+            crediting: "După confirmarea Bitcoin și revizuirea facturii",
+            note: "Trimite BTC doar la adresa Bitcoin generată.",
+          },
+        ],
+      },
+      flow: {
+        eyebrow: "Procesul de depunere",
+        title: "De la soldul gol la fondurile creditate",
+        text: "Depozitul este creat de client în cabinet; transferul blockchain este apoi egal cu factura și soldul de tranzacționare.",
+        steps: [
+          {
+            title: "Creează sau conectează-te la portalul clientului",
+            text: "Deschide portalul clientului, alege contul de tranzacționare și asigurați-vă că datele de profil este corectă.",
+          },
+          {
+            title: "Alegeți o metodă cripto",
+            text: "Selectați USDT TRC-20, USDT ERC-20, USDC sau BTC și introduceți suma în USD.",
+          },
+          {
+            title: "Deschide factura generată",
+            text: "Cabinetul creează o pagină de plată cu adresa exactă a portofelului, rețeaua și instrucțiunile privind suma.",
+          },
+          {
+            title: "Trimite transferul.",
+            text: "Transferați fonduri din portofel și păstrați hash tranzacție până când depozitul este creditat.",
+          },
+          {
+            title: "Așteptați creditarea",
+            text: "După confirmarea rețelei și verificarea finanțelor, starea depozitului este actualizată în cabinet.",
+          },
+        ],
+      },
+      details: {
+        eyebrow: "Detalii importante",
+        title: "Verificați aceste puncte înainte de a trimite cripto",
+        actionText: "Deschide o depunere în portalul clientului",
+        items: [
+          "Un transfer trimis prin rețeaua greșită poate fi amânat sau pierdut.",
+          "Taxele de blocare sunt plătite în cadrul rețelei selectate și nu sunt controlate de Ester.",
+          "Revizuirea finanțelor poate fi necesară în funcție de starea contului, de valoarea sau de verificarea conformității.",
+          "Păstrați hash tranzacție și confirmarea plății până când soldul este actualizat.",
+        ],
+      },
+    },
     uk: {
       hero: {
         eyebrow: "Умови торгівлі",

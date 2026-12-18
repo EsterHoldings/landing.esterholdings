@@ -38,7 +38,7 @@ export function fallbackLandingSeoPayload(): LandingSeoPayload {
     site: {
       url: "https://esterholdings.space",
     },
-    locales: ["en", "ru", "uk"],
+    locales: ["en", "ru", "uk", "pl", "ro"],
     pages: [
       {
         locale: "en",

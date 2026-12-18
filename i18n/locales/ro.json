@@ -1,0 +1,902 @@
+{
+  "ui": {
+    "pagination": {
+      "perPage": "Pe pagină"
+    }
+  },
+  "ui-components": {
+    "modals": {
+      "cookie-modal": {
+        "text": "Acest site folosește cookie-uri pentru a îmbunătăți experiența utilizatorilor. Continuând să utilizați site-ul, sunteți de acord cu utilizarea noastră de cookie-uri.",
+        "btn-successful": "Acceptă",
+        "btn-negative": "Refuză"
+      }
+    },
+    "lines": {
+      "running-line-btn": "Tranzacție"
+    },
+    "tables": {
+      "table-default": "Nimic de arătat..."
+    },
+    "ui-select": "Nu s-a selectat..."
+  },
+  "landing": {
+    "header": {
+      "nav": {
+        "trading": "Tranzacționare",
+        "partnership": "Parteneriat",
+        "company": "Companie"
+      },
+      "auth": {
+        "login": "Autentificare",
+        "register": "Înregistrează-te"
+      },
+      "megaMenu": {
+        "Trading": [
+          {
+            "section": "Prezentarea contului",
+            "items": [
+              "Standard",
+              "Pro",
+              "Islamic",
+              "Demo"
+            ]
+          },
+          {
+            "section": "Instrumente de piață",
+            "items": [
+              "Forex",
+              "Metale",
+              "Crypto CFD-uri",
+              "Indici",
+              "Acțiuni",
+              "Energie",
+              "ETF"
+            ]
+          },
+          {
+            "section": "Platformă",
+            "items": [
+              "Desktop MT4",
+              "MT4 mobil"
+            ]
+          },
+          {
+            "section": "Condiții de tranzacționare",
+            "items": [
+              "Alimentarea contului",
+              "Retragerea fondurilor"
+            ]
+          },
+          {
+            "section": "HUB a comerciantului",
+            "items": [
+              "Blogul comerciantului",
+              "Calendar economic",
+              "Știri despre piață"
+            ]
+          },
+          {
+            "section": "Tranzacționare TANDEM",
+            "items": [
+              "Pentru trader",
+              "Pentru investitor"
+            ]
+          }
+        ],
+        "Partnership": [
+          {
+            "section": "Parteneriat",
+            "items": [
+              "Registrul IB/Parteneriat",
+              "Modul în care IB generează venituri"
+            ]
+          }
+        ],
+        "Company": [
+          {
+            "section": "Companie",
+            "items": [
+              "Despre companie",
+              "Documente",
+              "Noutățile companiei",
+              "Contact",
+              "Cariere"
+            ]
+          }
+        ]
+      }
+    },
+    "slider": {
+      "general-slide": {
+        "title": {
+          "before": "Tranzacție",
+          "highlight": "Mai deștept",
+          "after": "Mai repede!"
+        },
+        "text": "Accesează piețele globale, inclusiv Forex, Stocks, și CFD-uri, cu o execuție \nfastă, rate scăzute și o analiză a pieței în timp real.",
+        "btn": "Comerț acum"
+      },
+      "top-trader-slide": {
+        "title": {
+          "before": "Copiază strategii",
+          "highlight": "Top Traders",
+          "after": ""
+        },
+        "text": "Obțineți acces la oferte reale de la profesioniști și îmbunătățiți-vă tranzacționarea.",
+        "btn": "Începe"
+      },
+      "ten_years_slide": {
+        "title": {
+          "highlight": "Ani",
+          "after": "în cadrul comerțului"
+        },
+        "text": "Experienta testata de timp. Fiabilitate confirmată de rezultate.",
+        "btn": "Alăturați - vă nouă"
+      }
+    },
+    "sections": {
+      "advantages_title_before": "De ce negociem",
+      "advantages_title_accent": "Alegeți - ne",
+      "advantages": [
+        {
+          "value": "10+",
+          "label": "Ani de experiență de piață"
+        },
+        {
+          "value": "Instituțional",
+          "label": "Furnizorii de lichiditate"
+        },
+        {
+          "value": "Ultra-Fast",
+          "label": "Executare ordine"
+        },
+        {
+          "value": "Multi-aset",
+          "label": "Tranzacționare"
+        }
+      ],
+      "platform__title": "Platformă legendară pentru tranzacționarea cu succes\nForex și CFD",
+      "platform__features": [
+        {
+          "title": "Platforma de tranzacționare",
+          "text": "Nivelul de până cu produsele noastre"
+        },
+        {
+          "title": "Tranzacționare mobilă",
+          "text": "Control complet asupra tranzacțiilor în orice moment."
+        },
+        {
+          "title": "Ester MetaTrader 4",
+          "text": "Soluția populară, clasică"
+        },
+        {
+          "title": "Viteză mare și fiabilitate",
+          "text": "Funcționează chiar și pe PC-uri slabe."
+        }
+      ],
+      "feature__title": "De ce să ne alegem pe noi?",
+      "features__items": [
+        {
+          "title": "Instrumente",
+          "text": "Forex/Spot\nShares/Indices",
+          "icon": "/static/F-Wrench & Screwdriver.png"
+        },
+        {
+          "title": "Lichiditate:\n200+ Nivel superior",
+          "text": "Instituții financiare",
+          "icon": "/static/F-Building Library.png"
+        },
+        {
+          "title": "Răspândiți - vă în derivă",
+          "text": "de la 0 pips",
+          "icon": "/static/F-Money.png"
+        },
+        {
+          "title": "Limite și niveluri de oprire",
+          "text": "= 0",
+          "icon": "/static/LIMIT ȘI NIVELURI DE STOP.png"
+        },
+        {
+          "title": "Cele mai rapide tehnologii de server",
+          "text": "cu viteze mari de procesare a comenzii",
+          "icon": "/static/F-Rocket.png"
+        },
+        {
+          "title": "Securitatea băncii",
+          "text": "a conturilor de tranzacționare",
+          "icon": "/static/L-Shield Done. png"
+        }
+      ],
+      "account_types__categories": [
+        {
+          "id": "Standard",
+          "label": "Standard"
+        },
+        {
+          "id": "Pro",
+          "label": "Pro"
+        },
+        {
+          "id": "Tandem",
+          "label": "Tandem"
+        },
+        {
+          "id": "Islamic",
+          "label": "Islamic"
+        }
+      ],
+      "accounts__title": "Explorați opțiunile noastre de cont de tranzacționare",
+      "accounts__btn": "Deschide contul",
+      "accounts__options": [
+        {
+          "id": "demo",
+          "type": "demo",
+          "title": "Demo",
+          "subtitle": "cont",
+          "description": "Comerț fără risc cu fonduri virtuale, perfect pentru începători pentru a explora piețele.",
+          "features": [
+            "Efect de levier de până la 1:100",
+            "Spreaduri de la 0,0 pipși",
+            "Nu este necesară depunerea"
+          ],
+          "buttonText": "Încearcă demo acum",
+          "isRecommended": true
+        },
+        {
+          "id": "standard",
+          "type": "standard",
+          "title": "Standard",
+          "subtitle": "cont",
+          "description": "Acces ușor la piețele spot cu taxe mici și ideale pentru începători și comercianți activi.",
+          "features": [
+            "Efect de levier de până la 1:100",
+            "Spreaduri de la 1,2 pipși",
+            "Prima depunere de 50 USD"
+          ],
+          "buttonText": "Deschide un cont standard",
+          "isRecommended": false
+        },
+        {
+          "id": "pro",
+          "type": "pro",
+          "title": "Pro",
+          "subtitle": "cont",
+          "description": "Experimentați împrăștierile strânse, efectul de pârghie mai mare și controlul deplin asupra tuturor comerțului.",
+          "features": [
+            "Efect de levier de până la 1:100",
+            "Spreaduri de la 0,0 pipși",
+            "Prima depunere de 1000 USD"
+          ],
+          "buttonText": "Comerț ca un profesionist",
+          "isRecommended": false
+        },
+        {
+          "id": "tandem",
+          "type": "tandem",
+          "title": "Tandem",
+          "subtitle": "cont",
+          "description": "Pereche cu un partener, mentor, sau co-comerț și să crească împreună cu strategii sincronizate.",
+          "features": [
+            "Efect de levier de până la 1:100",
+            "Accesul la cont partajat",
+            "Oglinda comerțului în timp real"
+          ],
+          "buttonText": "Comerțul împreună",
+          "isRecommended": false
+        },
+        {
+          "id": "islamic",
+          "type": "islamic",
+          "title": "Islamic",
+          "subtitle": "cont",
+          "description": "Swap-gratuit. Shariah-conform. Comerț fără dobândă, cu acces complet la platformă.",
+          "features": [
+            "Efect de levier de până la 1:100",
+            "Fără comisioane swap/dobândă",
+            "Accesul la toate instrumentele de tranzacționare"
+          ],
+          "buttonText": "Deschide contul islamic",
+          "isRecommended": false
+        }
+      ],
+      "wide_range__title": "Gama largă de produse",
+      "wide_range__categories": [
+        {
+          "id": "forex",
+          "label": "Forex"
+        },
+        {
+          "id": "metale",
+          "label": "Metale"
+        },
+        {
+          "id": "CD-uri criptomonede",
+          "label": "CD-uri Criptomonede"
+        },
+        {
+          "id": "Indici",
+          "label": "Indici"
+        },
+        {
+          "id": "acțiuni",
+          "label": "Acțiuni"
+        },
+        {
+          "id": "energie",
+          "label": "Energie"
+        },
+        {
+          "id": "ETFS",
+          "label": "ETFS"
+        }
+      ],
+      "wide_range_tabs": {
+        "Forex": {
+          "title": "Forex",
+          "description": "Comerț 70 perechi de monede majore, minore și exotice\n cu condiții de tranzacționare competitive.",
+          "btn": "Forexul comerțului"
+        },
+        "Metals": {
+          "title": "Metale",
+          "description": "Comert produse metalice, cum ar fi aur,\n Silver & Platinum.",
+          "btn": "Comerț cu metale"
+        },
+        "CryptocurrencyCDs": {
+          "title": "CD-uri Criptomonede",
+          "description": "Trade Bitcoin CFD, Ether CFD, Doge CFD\n & more cripto CDs & altcoin CFDs ",
+          "btn": "CFD-uri de tip Cryptomonede"
+        },
+        "Indices": {
+          "title": "Indici",
+          "description": "Comerț majore și minore Index CD-uri Spot și\nFuturi din întreaga lume.",
+          "btn": "Indicii comerciali"
+        },
+        "Shares": {
+          "title": "Acțiuni",
+          "description": "Mii de companii publice din SUA,\n Marea Britanie și UE disponibile pentru comerț.",
+          "btn": "Acțiuni comerciale"
+        },
+        "Energy": {
+          "title": "Energie",
+          "description": "Descoperiți oportunități pe Marea Britanie & US Tired Oil\n și contractele Natural Gas Spot and Future.",
+          "btn": "Energie comercială"
+        },
+        "ETFS": {
+          "title": "ETF",
+          "description": "Accesează o lume a piețelor cu ETF CFD-uri-From\n Obligațiuni la bunuri, bunuri imobiliare la volatilitate.",
+          "btn": "ETF-uri comerciale"
+        }
+      },
+      "four_steps_section": {
+        "title": {
+          "before": "Deschide un cont în",
+          "highlight": "4 pași simpli"
+        },
+        "button": "Deschide un cont",
+        "items": [
+          {
+            "title": "Înregistrează-te",
+            "text": "Alegeți un tip de cont și completați formularul nostru de aplicare rapid și sigur"
+          },
+          {
+            "title": "Verificare",
+            "text": "Utilizați sistemul nostru digital la bord pentru verificare rapidă"
+          },
+          {
+            "title": "Fond",
+            "text": "Fondați contul dvs. de tranzacționare folosind o gamă largă de metode de finanțare"
+          },
+          {
+            "title": "Tranzacție",
+            "text": "Începeți tranzacționarea în contul dvs. live și acces +2,100 instrumente"
+          }
+        ]
+      },
+      "banner_section": {
+        "title": "One World.\nOne Platform.\nOne Cont.",
+        "title_highlight": "Ca un profesionist!",
+        "tag": "Multi-aset",
+        "subtitle": "Fie că ești începător sau profesionist, instrumentele și resursele noastre avansate te ajută să iei decizii de tranzacționare în cunoștință de cauză.",
+        "button_primary": "Start Trading",
+        "button_secondary": "Încearcă contul demo"
+      },
+      "latest_updates__title": "Ultimele actualizări",
+      "latest_updates__items": [
+        {
+          "title": "Actiunile NVIDIA au crescut 15% dupa raport",
+          "subtitle": "Chipmaker NVIDIA (NVDA) a prezentat un raport trimestrial care a depășit toate așteptările de pe Wall Street...",
+          "time": "15 min."
+        },
+        {
+          "title": "Tesla a anunțat o scindare a acțiunilor 1:10, cotațiile au crescut cu 12%",
+          "subtitle": "Știrile trimise în sus 12%, cu Tesla acum tranzacționează la 1,180 dolari pe acțiune.",
+          "time": "30 min."
+        },
+        {
+          "title": "Bitcoin se blochează 12% după ce SEC anunță interdicția asupra grajdurilor",
+          "subtitle": "Comisia SUA pentru Valori Mobiliare și Schimburi (SEC) a făcut un anunț surpriză introducând noi...",
+          "time": "1 oră în urmă"
+        }
+      ],
+      "faqs__form_title": "Ai nevoie de ajutor?",
+      "faqs__form_subtitle": "Vom reveni la tine într-o zi.",
+      "faqs__form_placeholders": {
+        "name": "Numele dumneavoastră",
+        "email": "E-mailul dvs.",
+        "description": "Descrie-ți întrebarea..."
+      },
+      "faqs__form_button": "Trimite",
+      "faqs__items": [
+        {
+          "title": "Cum deschid un cont de tranzactionare?",
+          "description": "Pentru a deschide un cont de tranzacționare, pur și simplu înscrieți-vă, verificați-vă identitatea și alegeți tipul de cont preferat."
+        },
+        {
+          "title": "Care este depozitul minim necesar?",
+          "description": "Depozitul minim variază în funcție de tipul de cont. Vă rugăm să verificați secțiunea de tipuri de conturi pentru detalii specifice."
+        },
+        {
+          "title": "Pot încerca platforma fără riscuri?",
+          "description": "Da, oferim conturi demo în cazul în care puteți practica tranzacționarea cu fonduri virtuale înainte de a comite bani reali."
+        },
+        {
+          "title": "Banii mei sunt în siguranță pe platforma ta?",
+          "description": "Absolut. Folosim măsuri de securitate standard pentru industrie și păstrăm fondurile clienților în conturi separate."
+        },
+        {
+          "title": "Ce instrumente de tranzacționare sunt disponibile?",
+          "description": "Noi oferim o gamă largă de instrumente, inclusiv Forex, CFD-uri, mărfuri, indici, și criptocurrements."
+        }
+      ],
+      "accounts__badge_recommended": "RECOMANDAT",
+      "faqs__title": "Întrebări frecvente",
+      "faqs__dropzone_text": "Glisați 'n' picătură unele fișiere aici, sau faceți clic pentru a selecta fișiere",
+      "faqs__dropzone_aria": "Încarcă fișierul",
+      "faqs__status": {
+        "send_code": "Trimite codul de e-mail",
+        "sending_code": "Trimit codul...",
+        "resend_code": "Trimite un cod nou",
+        "resend_after": "Trimite un cod nou în {seconds}s",
+        "code_placeholder": "Codul de e-mail 8 cifre",
+        "code_sent": "Verifică-ți e-mailul pentru codul de 8.",
+        "code_send_failed": "Codul nu a putut fi trimis. Încearcă din nou.",
+        "email_code_required": "Solicitați un cod de e-mail pentru a verifica adresa dumneavoastră înainte de a trimite formularul.",
+        "invalid_email": "Introduceți o adresă de e-mail care poate primi mesaje.",
+        "invalid_email_code": "Introduceți cel mai recent cod de 8 cifre sau solicitați unul nou.",
+        "attachment_limits": "PNG, JPEG sau PDF. Până la 5 fișiere, 20 MB total.",
+        "attachments_invalid": "Alegeți fișierele acceptate în limitele de încărcare.",
+        "remove_attachments": "Elimină atașamentele",
+        "files_selected": "Fișiere {count} selectate",
+        "sending": "Trimit...",
+        "sent": "Cererea ta a fost trimisă. Vom răspunde prin e-mail.",
+        "incomplete": "Introduceți numele, e-mailul și mesajul.",
+        "invalid": "Verificați detaliile și atașamentele, apoi încercați din nou.",
+        "verification_required": "Completați verificarea de securitate și încercați din nou.",
+        "verification_failed": "Verificarea de securitate nu a putut fi finalizată.",
+        "retry_verification": "Verificarea securității remetrice",
+        "rate_limited": "Prea multe cereri. Așteaptă câteva minute înainte să încerci din nou.",
+        "unavailable": "Formularul este temporar indisponibil.",
+        "failed": "Nu am putut trimite cererea ta. Vă rugăm să încercați din nou.",
+        "cabinet_support": "Suport online este disponibil în portalul clientului dumneavoastră.",
+        "client_cabinet": "Portalul clientului"
+      },
+      "news_row__items": [
+        {
+          "title": "Bitcoin se blochează 12% după ce SEC anunță interdicția asupra grajdurilor"
+        },
+        {
+          "title": "Tesla a anunțat o scindare a acțiunilor 1:10 - cotațiile au crescut cu 12%"
+        },
+        {
+          "title": "Dow Jones scade 1,200 puncte după o creștere neașteptată a inflației SUA"
+        },
+        {
+          "title": "Actiunile NVIDIA au crescut 15% dupa raport"
+        }
+      ],
+      "helpSection": "Ai nevoie de ajutor? Vizitați-ne",
+      "helpLinkText": "Secțiunea Ajutor",
+      "welcomeV2": {
+        "cta": "Să încercăm.",
+        "slides": [
+          {
+            "line1Prefix": "Tranzacție ",
+            "line1Accent": "Activ 10",
+            "line1Suffix": "clase de la una",
+            "line2Prefix": "",
+            "line2Accent": "marjă",
+            "line2Suffix": " cont",
+            "subtitle": "O platformă pentru FX, Crypto, Metals, Fresh, Indices, Stocks și mai mult cu execuție instituțională grad.",
+            "benefits": [
+              "Accesul la mai multe active într-un singur flux de lucru",
+              "Umpleri solide și stabile pentru tranzacționarea activă",
+              "Construit pe 10 ani de experiență în companie"
+            ]
+          },
+          {
+            "line1Prefix": "Instituțional ",
+            "line1Accent": "lichiditate",
+            "line1Suffix": ".",
+            "line2Prefix": "Execuție curată.",
+            "line2Accent": "",
+            "line2Suffix": "",
+            "subtitle": "Bazine de lichidități agregate adânci concepute pentru umpluturi stabile și flux de ordine scalabil.",
+            "benefits": [
+              "Agregare de lichiditate de rangul 1",
+              "Adâncime peste locuri"
+            ]
+          },
+          {
+            "line1Prefix": "",
+            "line1Accent": "Repede.",
+            "line1Suffix": " infrastructură",
+            "line2Prefix": "pentru activă ",
+            "line2Accent": "tranzacționare",
+            "line2Suffix": "",
+            "subtitle": "Viteză mare de procesare de comandă, 0 limită/stop nivele ? construit pentru fluxul activ de tranzacționare.",
+            "benefits": [
+              "Tehnologii pentru servere rapide",
+              "Înființarea lichidității instituționale"
+            ]
+          }
+        ]
+      }
+    },
+    "pages": {
+      "company": {
+        "about": {
+          "title": "Despre companie",
+          "intro_1": {
+            "highlight": "Holdingul financiar internațional Ester Holdings Inc.",
+            "text": "Este o companie stabila de management foarte eficient."
+          },
+          "intro_2": "Compania Ester, deschisă pentru orice noutate, este un lider în formarea și susținerea unor standarde înalte de muncă pentru toate piețele financiare.",
+          "intro_3": "Particularitatea noastra ? Conditii profitabile de tranzactionare, de înaltă calitate de service și securitate juridică.",
+          "intro_4": "În primul rând compania pune activitatea de succes a clienților săi. Acesta este principalul criteriu al succesului nostru.",
+          "intro_5": {
+            "highlight": "Misiunea companiei Ester",
+            "text": "Pentru a oferi clienților săi cunoștințe și servicii de consultanță care să le garanteze bunăstarea. Suntem compania financiară universală, care susține calitatea ridicată a activității noastre pe o bază stabilă."
+          },
+          "business_model_title": "Model de afaceri",
+          "business_model_subtitle": "Modelul de afaceri al companiei se bazează pe relații transparente și de încredere cu un client.",
+          "business_model_list": [
+            "Compania primește cotații pe plăcile ECN de la cele mai mari bănci-furnizori de lichidități și de la cele mai bune forme de prețuri citează curenți pentru clienți.",
+            "In terminalul de tranzactionare un client poate vedea si tranzactiona la cele mai bune preturi oferta si intreaba de fiecare instrument financiar.",
+            "Ca urmare a comenzii clientului, sunt executate preturile furnizorului respectiv de lichiditati, care ofera in prezent cel mai bun pret de achizitie sau vanzare.",
+            "Prime Broker nostru face compensare (recunoașterea reciprocă a pasivelor) între Companie și băncile-furnizori de lichiditate."
+          ],
+          "activity_title": "Domeniul de activitate",
+          "activity_list": [
+            "Asigurarea accesului clienților la operațiunile de tranzacționare cu valute străine și alte instrumente financiare prin intermediul internetului.",
+            "Consultări privind aspectele de gestionare a activelor investitorilor și activitatea de investiții.",
+            "Servicii de informare și analiză.",
+            "Instruire de tranzactionare calificat."
+          ]
+        },
+        "career": {
+          "title": "Cariere",
+          "subtitle": "In acest moment compania cauta urmatorii specialisti:",
+          "positions": [
+            "MANAGER DE VÂNZARE",
+            "CAPITOLUL DEPARTAMENTULUI ANALITIC"
+          ],
+          "cta": "Dacă ești gata să crești dinamic, ești ambițios și talentat, trimite-mi un citat.",
+          "button": "TRIMITE CV-UL"
+        },
+        "news": {
+          "title": "Stiri Companie",
+          "subtitle": "Actualizări ale companiei, știri de pe platformă și anunțuri importante.",
+          "loading": "Se încarcă...",
+          "load_more": "Încarcă mai multe",
+          "items": [
+            {
+              "title": "Actiunile NVIDIA au crescut 15% dupa raport",
+              "subtitle": "Chipmaker NVIDIA (NVDA) a prezentat un raport trimestrial care a depășit toate așteptările de pe Wall Street...",
+              "time": "15 min."
+            },
+            {
+              "title": "Tesla a anunțat o scindare a acțiunilor 1:10, cotațiile au crescut cu 12%",
+              "subtitle": "Știrile trimise în sus 12%, cu Tesla acum tranzacționează la 1,180 dolari pe acțiune.",
+              "time": "30 min."
+            },
+            {
+              "title": "Bitcoin se blochează 12% după ce SEC anunță interdicția asupra grajdurilor",
+              "subtitle": "Comisia SUA pentru Valori Mobiliare și Schimburi (SEC) a făcut un anunț surpriză introducând noi...",
+              "time": "1 oră în urmă"
+            },
+            {
+              "title": "Strategii de tranzacționare",
+              "subtitle": "Îmi pare rău, această intrare este disponibilă doar în limba rusă.",
+              "time": "17.04.2024 | 04:04 PM"
+            }
+          ],
+          "button": "Află mai multe"
+        },
+        "contacts": {
+          "title": "Contact",
+          "eyebrow": "Contactează Ester",
+          "intro": "Alege echipa potrivită pentru întrebări operaționale, cereri financiare și comunicare de parteneriat.",
+          "hero_links": [
+            "Sprijin tehnic",
+            "Finanțare",
+            "Marketing"
+          ],
+          "office_title": "Sediul central",
+          "office_name": "Ester Holdings Ltd.",
+          "office_address": "Ground Floor, The Sotheby Building, Rodney Village, Rodney Bay, Gros-Islet, Saint Lucia",
+          "office_registration": "Sub numărul înregistrat 2023-00477",
+          "support_label": "Serviciul de asistență tehnică:",
+          "support_email": "support{'@'}esterholds.com",
+          "finance_label": "Serviciul financiar:",
+          "finance_email": "finance{'@'}esterholdings.com",
+          "marketing_label": "Servicii de marketing:",
+          "marketing_email": "marketing{'@'}esterholdings.com",
+          "process_eyebrow": "Înainte de a scrie",
+          "process_title": "Trimiteți cererea către echipa potrivită.",
+          "process_text": "Canalul corect ajută echipa să proceseze cererea dvs. mai repede și să păstreze răspunsul precis.",
+          "process_steps": [
+            {
+              "title": "Utilizați suport pentru întrebările de pe platformă",
+              "text": "Autentificare, cabinet, verificare și întrebări de acces terminal ar trebui să meargă la echipa de sprijin."
+            },
+            {
+              "title": "Utilizarea fondurilor pentru operațiuni financiare",
+              "text": "Cererile de finanțare, de retragere și de clarificare a plăților ar trebui trimise serviciului financiar."
+            },
+            {
+              "title": "Utilizarea comercializării pentru cererile de afaceri",
+              "text": "Parteneriatele, mass-media și comunicarea brand-ului ar trebui direcționate către echipa de marketing."
+            }
+          ]
+        },
+        "documents": {
+          "eyebrow": "Documente juridice",
+          "hero_links": [
+            "Client acord",
+            "Norme de comercializare",
+            "Proceduri operaționale"
+          ],
+          "contract_facts": [
+            "Drepturi și obligații",
+            "Finanțare și retrageri",
+            "Comunicarea de sprijin"
+          ],
+          "process_eyebrow": "Cum se utilizează documentele",
+          "process_title": "Păstrați regulile cheie aproape înainte de a începe",
+          "process_text": "Documentele vă ajută să verificați rapid termenii contului, operațiunile de tranzacționare și modul în care sunt tratate cererile de sprijin.",
+          "process_steps": [
+            {
+              "title": "Revizuirea regulamentelor",
+              "text": "Verificați regulile de deschidere a poziției, cerințele de marjă și detaliile de executare a comenzii."
+            },
+            {
+              "title": "Clauze contractuale de potrivire",
+              "text": "Revizuirea drepturilor, obligațiilor și normelor privind interacțiunea dintre client și companie."
+            },
+            {
+              "title": "Suport de contact",
+              "text": "Dacă aveți nevoie de clarificări, creați o cerere în cabinet sau contactați echipa de sprijin."
+            }
+          ],
+          "title": "Documente",
+          "intro": "Toate procesele de interacțiune cu Ester Holdings Inc. sunt reglementate prin documente standard",
+          "regulations_title": "Reglementările privind cotarea",
+          "regulations_subtitle": "Reglementările stabilesc:",
+          "regulations_list": [
+            "termeni, utilizați în operațiunile de tranzacționare ale clientului;",
+            "principiile de tranzacționare pe marjă;",
+            "norme privind deschiderea/închiderea pozițiilor, dispunerea/eliminarea, schimbarea și executarea ordinelor în curs;",
+            "ordinea de autorizare a clientului, precum și ordinea de protocolare a operațiunilor clienților în sistemul de tranzacționare MetaTrader 4;",
+            "procedura de stabilire a litigiilor etc."
+          ],
+          "contract_title": "Contract",
+          "contract_description": "Contractul conține norme de cooperare a clientului și a Ester Holdings Inc. Angajamentele părților în ceea ce privește îndeplinirea obligațiilor care le revin sunt definite în aceasta.",
+          "button": "Descarcă"
+        }
+      },
+      "partnership": {
+        "title": "Parteneriat",
+        "subtitle": "Variante ale parteneriatului",
+        "button_agent": "PROGRAMUL AGENTULUI",
+        "button_franchising": "FRANCHISING",
+        "intro_1": {
+          "highlight": "Deveniți un partener de Ester și obține venituri împreună cu brand"
+        },
+        "intro_2": {
+          "highlight": "Ester Holdings Inc.",
+          "text": "Compania stabila cu management extrem de eficient. Compania Ester Holdings este deschisă la tot ceea ce este nou, este un lider în formare și susține standarde înalte de lucru pentru întreaga piață financiară."
+        },
+        "intro_3": "Oferim posibilitatea de a construi propria afacere sub marca companiei internaționale Ester Holdings în domeniul comerțului pe internet. Grăbește-te să fie primul în orașul tău, deschide biroul de Ester Holdings, și obține cele mai profitabile condiții de cooperare, și principalul important, nivel ridicat de venit.",
+        "offer_title": "Vă oferim",
+        "offer_list": [
+          "să lucreze sub marca noastră;",
+          "model gata realizat, care oferă venituri;",
+          "solutii tehnice pentru munca confortabila;",
+          "condițiile de cooperare profitabile;",
+          "sprijin tehnic prin deschiderea de reprezentanțe;",
+          "24/7 sprijin din partea celor mai buni specialiști."
+        ],
+        "agent_title": "Program agent",
+        "agent_description": "Obțineți venituri din activitatea de tranzacționare a clienților implicați! Este ușor în zilele noastre, datorită numărului tot mai mare de utilizatori de internet. Cea mai importantă prioritate a Companiei Ester Holdings este calitatea serviciilor de service și formarea relațiilor pe termen lung. Aceasta este ceea ce vă va permite să nu fie un participant al pieței Forex, pentru a obține venituri constante ca comisioane de la activitatea de tranzacționare a membrilor implicați.",
+        "agent_how_title": "Cum funcționează?",
+        "agent_how_list": [
+          "Adu-ne clienți noi.",
+          "Sunt înregistrați și vor câștiga bani.",
+          "Vei primi comisioane din profitul lor."
+        ],
+        "agent_how_cta": "Mai mulți clienți, mai mulți profesioniști.",
+        "franchising_title": "Francizare",
+        "franchising_description_1": "Partenerii companiei Ester Holdings primesc suport complet si abordare individuala din partea specialistilor nostri experimentati. Putem selecta soluții corespunzătoare necesităților și scopurilor dvs. personale. Amintiți-vă, că imaginea pozitivă și reputația impecabilă a companiei noastre lucrează, de asemenea, pentru tine.",
+        "franchising_description_2": "Francizarea cu Ester Holdings este o oportunitate de a deschide un birou al companiei în orașul dumneavoastră și de a lucra sub marca unuia dintre cei mai mari brokeri din lume. Veți obține tehnologii de afaceri dezvoltate și sprijin cuprinzător al specialiștilor noștri.",
+        "franchising_business_title": "Deschiderea afacerii cu Ester Holdings:",
+        "franchising_business_list": [
+          "Compania primește răspândit prin realizarea operațiunilor de tranzacționare. Veți % de răspândire a clienților dumneavoastră.",
+          "În plus, veți obține toate veniturile de la furnizarea de servicii de informare și consultanță, prezentate în biroul dumneavoastră."
+        ],
+        "franchising_how_title": "Cum se face acest lucru?",
+        "franchising_how_list": [
+          "Trimite o cerere",
+          "Noi selectam pentru tine cea mai buna solutie",
+          "Ajutăm la introducerea ei.",
+          "Desfășurarea formării și acordarea de sprijin"
+        ],
+        "button_receive": "PRIMITE FRANCHISE",
+        "generate_income_title": "Modul în care IB generează venituri",
+        "register_ib_title": "Registrul IB/Parteneriat"
+      },
+      "trading": {
+        "account_overview_title": "Prezentarea contului",
+        "account_replenishment_title": "Alimentarea contului",
+        "economic_calendar_title": "Calendar economic",
+        "for_investor_title": "Pentru investitor",
+        "for_trader_title": "Pentru trader",
+        "market_instruments_title": "Unelte",
+        "market_instruments_text": [
+          "Toate perechile de monede se răspândesc în terminalul comercial al companiei Ester Holdings sunt interbancare. Răspândiri sunt formate cu ajutorul agregatorului de tranzacționare, care alege cele mai bune prețuri, de la furnizorii de lichidități în fiecare moment curent. Noi oferim cele mai bune lichidități pe piața Forex. Swap înseamnă o plată efectuată de participanții la piață pentru a răsturna o poziție până în ziua următoare.",
+          "Procesul de transfer al pozițiilor deschise în ziua următoare se desfășoară pentru toate pozițiile care rămân deschise la ora 23:59:59 - 00:00:00 măsurată de către serverul Companiei. Pentru transferul unei poziții către ziua următoare, contul de clienți poate fi creditat sau debitat swap-uri pe astfel de poziții.",
+          "Dimensiunile swap-urilor și metoda de creditare/debitare a acestora sunt prevăzute în specificațiile respective.",
+          "În timpul perioadei de bankroller de la 23:55 la 00:05 (timp GMT) lichiditatea este redusă, este posibil să se crească răspândirea și timpul de procesare a ordinelor clientului.",
+          "Accesul și utilizarea site-ului web și/sau a platformei constituie acceptarea de către dumneavoastră a acestor condiții de tranzacționare și a oricăror alte notificări și declarații juridice conținute în același site. Ester poate modifica aceste condiții de tranzacționare în orice moment și fără notificare prealabilă. Accesul dvs. continuu și utilizarea site-ului și/sau a platformei constituie acceptarea acestor condiții de tranzacționare, astfel cum ați fost modificate."
+        ],
+        "market_news_title": "Noutăți despre piață",
+        "market_news_items": [
+          {
+            "title": "Cum să se gestioneze în mod eficient riscurile în cadrul comerțului",
+            "subtitle": "Tranzacționarea este, fără îndoială, o activitate interesantă și potențial profitabilă. Cu toate acestea, succesul în acest domeniu necesită nu numai capacitatea de a analiza piața și ...",
+            "time": "4.06.2024 | 01:40 PM"
+          },
+          {
+            "title": "Când să trecem de la demo la cont real?",
+            "subtitle": "Îmi pare rău, această intrare este disponibilă doar în limba rusă.",
+            "time": "17.05.2024 | 11:00 AM"
+          },
+          {
+            "title": "Investitor legendar Warren Buffett",
+            "subtitle": "Îmi pare rău, această intrare este disponibilă doar în limba rusă.",
+            "time": "5.05.2024 | 11:00 AM"
+          },
+          {
+            "title": "Strategii de tranzacționare",
+            "subtitle": "Îmi pare rău, această intrare este disponibilă doar în limba rusă.",
+            "time": "17.04.2024 | 04:04 PM"
+          }
+        ],
+        "mt4_title": "MT4",
+        "mt4_subtitle": "Descărcați terminalul de tranzacționare și începe să câștige",
+        "mt4_button": "DESCĂRCARE MT-4",
+        "mt4_about_title": "Despre platformă",
+        "mt4_about_text": "MetaTrader 4 ا cea mai populară platformă de tranzacționare din lume. Datorită experienței multor ani de lucru cu această platformă și a participării active la dezvoltarea sa, vă oferim cele mai profitabile și confortabile condiții.",
+        "mt4_about_highlight": "Pentru că MetaTrader 4 este:",
+        "mt4_features": [
+          "interfata usoara si de inteles cu o varietate de instrumente de analiza tehnica;",
+          "posibilitatea de a tranzactiona de pe telefoane inteligente, Ipad-uri si PDA-uri;",
+          "limbajul de programare MQL4, care permite crearea de consilieri și indicatori comerciali proprii;",
+          "accesul la lichiditatea intebank cu ajutorul podului tehnologic MT4, executie fara re-citatii (No Dealing Desk);"
+        ],
+        "mt4_requirements_title": "CERINȚE DE SISTEM:",
+        "mt4_requirements_text": "Ferestre XP și mai mare.",
+        "mt4_requirements_link": "Instrucțiuni pentru Mac OS",
+        "platform_title": "Platformă",
+        "traders_blog_title": "Comerciant & blog",
+        "traders_blog_subtitle": "Informații practice privind piața, comercializarea de materiale educaționale și platforme pentru comercianți.",
+        "traders_blog_empty": "Încă nu s-au publicat posturi de blog ale comerciantului.",
+        "traders_blog_items": [
+          {
+            "title": "Cum să se gestioneze în mod eficient riscurile în cadrul comerțului",
+            "subtitle": "Tranzacționarea este, fără îndoială, o activitate interesantă și potențial profitabilă. Cu toate acestea, succesul în acest domeniu necesită nu numai capacitatea de a analiza piața și ...",
+            "time": "4.06.2024 | 01:40 PM"
+          },
+          {
+            "title": "Când să trecem de la demo la cont real?",
+            "subtitle": "Îmi pare rău, această intrare este disponibilă doar în limba rusă.",
+            "time": "17.05.2024 | 11:00 AM"
+          },
+          {
+            "title": "Investitor legendar Warren Buffett",
+            "subtitle": "Îmi pare rău, această intrare este disponibilă doar în limba rusă.",
+            "time": "5.05.2024 | 11:00 AM"
+          },
+          {
+            "title": "Strategii de tranzacționare",
+            "subtitle": "Îmi pare rău, această intrare este disponibilă doar în limba rusă.",
+            "time": "17.04.2024 | 04:04 PM"
+          }
+        ],
+        "trading_conditions_title": "Condiții de tranzacționare",
+        "trading_hub_title": "Tranzacții HUB",
+        "tandem_trading_title": "Tranzactionarea Tandem",
+        "withdrawal_funds_title": "Retragerea fondurilor"
+      }
+    },
+    "footer": {
+      "description": "Scopul principal al lui Ester este de a crea cele mai bune și mai transparente condiții pentru comercianții cu amănuntul și corporative.",
+      "legal_documents": {
+        "title": "Informații juridice",
+        "risks": "Informare privind riscurile",
+        "offer": "Oferta publică",
+        "privacy": "Politica de confidențialitate"
+      },
+      "trading": {
+        "title": "Tranzacționare",
+        "items": [
+          "Prezentarea contului",
+          "Piețe",
+          "Platformă",
+          "Termenii de comercializare",
+          "Comerțul cu Tandem"
+        ]
+      },
+      "partnership": {
+        "title": "Parteneriat",
+        "items": [
+          "Registrul IB/Parteneriat",
+          "Modul în care IB generează venituri"
+        ]
+      },
+      "company": {
+        "title": "Companie",
+        "items": [
+          "Despre companie",
+          "Documente",
+          "Noutățile companiei",
+          "Contact",
+          "Cariere"
+        ]
+      },
+      "legal": {
+        "company_name": "Ester Holdings Ltd.,",
+        "company_address": "Ground Floor, The Sotheby Building, Rodney Village, Rodney Bay, Gros-Islet, Saint Lucia, sub numărul înregistrat 2023-00477",
+        "support_service_label": "Serviciul de sprijin:",
+        "support_service_email": "support{'@'}esterholds.com",
+        "support_telegram": "Sprijină EsterHoldings",
+        "finance_service_label": "Serviciul financiar:",
+        "finance_service_email": "finance{'@'}esterholdings.com",
+        "marketing_service_label": "Servicii de marketing:",
+        "marketing_service_email": "marketing{'@'}esterholdings.com",
+        "risk_warning": "Investitorii au un nivel ridicat de risc și de tranzacționare pe piețele financiare, poate să nu fie potrivit pentru toți investitorii, deoarece poate apărea pierderea tuturor capitalului investit.",
+        "restricted_info": "Informațiile referitoare la acest site nu sunt direcționate către rezidenții din nicio țară sau jurisdicție în cazul în care o astfel de distribuție sau utilizare ar fi contrară legislației sau reglementării locale.",
+        "restricted_countries": "Locuitorii și cetățenii SUA, Iran, Coreea de Nord și Rusia nu pot utiliza serviciile site-ului.",
+        "age_requirement": "Pentru a înregistra un cont la Ester, trebuie să aveți cel puțin 18 de ani sau ați ajuns la vârsta majorității conform legilor țării dumneavoastră. Prin crearea unui cont, confirmați că vă înregistrați din proprie inițiativă.",
+        "compliance": "Ester nu își direcționează serviciile sau conținutul site-ului către utilizatorii din țări în care utilizarea lor este interzisă de legislația locală. Dacă accesați site-ul dintr-o țară restricționată, sunteți singurul responsabil pentru respectarea legislației aplicabile. De asemenea, societatea nu garantează că informațiile furnizate îndeplinesc cerințele tuturor jurisdicțiilor.",
+        "copyright": "Proprietatea intelectuală aparține Ester Holdings Ltd. © 2025 Toate drepturile rezervate"
+      }
+    }
+  },
+  "apiMessages": {
+    "unauthorized": "Neautorizat",
+    "forbidden": "Interzis",
+    "validationError": "Eroare de validare.",
+    "methodNotAllowed": "Metoda nu este permisă.",
+    "notFound": "Nu l-am găsit.",
+    "mt4RequestFailed": "Cererea MT4 a eșuat.",
+    "requiredField": "Acest câmp este necesar.",
+    "paymentDetailCreated": "Detalii de plată create cu succes.",
+    "paymentDetailUpdated": "Detaliile de plată actualizate cu succes.",
+    "paymentDetailDeleted": "Detaliile de plată șterse cu succes.",
+    "paymentDetailRestored": "Detaliile de plată restaurate cu succes.",
+    "paymentDetailNotFound": "Detaliile de plată nu au fost găsite.",
+    "accountCreated": "Cont creat cu succes.",
+    "invalidCallbackSignature": "Semnătură de rechemare nevalidă."
+  }
+}

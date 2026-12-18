@@ -58,6 +58,8 @@
     ja: "日本語",
     ko: "한국어",
     zh: "中文",
+    pl: "Polski",
+    ro: "Română",
   };
 
   const getFlag = code => {
@@ -90,6 +92,10 @@
         return "🇰🇷";
       case "zh":
         return "🇨🇳";
+      case "pl":
+        return "🇵🇱";
+      case "ro":
+        return "🇷🇴";
       default:
         return "🌐";
     }

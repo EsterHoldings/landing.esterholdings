@@ -1,0 +1,902 @@
+{
+  "ui": {
+    "pagination": {
+      "perPage": "Na stronę"
+    }
+  },
+  "ui-components": {
+    "modals": {
+      "cookie-modal": {
+        "text": "Ta strona wykorzystuje pliki cookie, aby zwiększyć doświadczenie użytkownika. Kontynuując korzystanie z witryny, zgadzasz się na nasze korzystanie z plików cookie.",
+        "btn-successful": "Akceptuj",
+        "btn-negative": "Zmniejsz"
+      }
+    },
+    "lines": {
+      "running-line-btn": "Transakcja"
+    },
+    "tables": {
+      "table-default": "Nie ma nic do pokazania..."
+    },
+    "ui-select": "Nie wybrano..."
+  },
+  "landing": {
+    "header": {
+      "nav": {
+        "trading": "Handel",
+        "partnership": "Partnerstwo",
+        "company": "Firma"
+      },
+      "auth": {
+        "login": "Zaloguj się",
+        "register": "Zarejestruj się"
+      },
+      "megaMenu": {
+        "Trading": [
+          {
+            "section": "Przegląd konta",
+            "items": [
+              "Standard",
+              "Pro",
+              "Islamskie",
+              "Demo"
+            ]
+          },
+          {
+            "section": "Instrumenty rynkowe",
+            "items": [
+              "Forex",
+              "Metale",
+              "C0010 do C0160 / R0160",
+              "Indeksy",
+              "Akcje",
+              "Energia",
+              "ETF"
+            ]
+          },
+          {
+            "section": "Platforma",
+            "items": [
+              "MT4 pulpit",
+              "MT4 mobilny"
+            ]
+          },
+          {
+            "section": "Warunki obrotu",
+            "items": [
+              "Zasilenie konta",
+              "Wypłata środków"
+            ]
+          },
+          {
+            "section": "HUB handlowca",
+            "items": [
+              "Blog Tradera",
+              "Kalendarz gospodarczy",
+              "Wiadomości rynkowe"
+            ]
+          },
+          {
+            "section": "Handel TANDEM",
+            "items": [
+              "Dla tradera",
+              "Dla inwestora"
+            ]
+          }
+        ],
+        "Partnership": [
+          {
+            "section": "Partnerstwo",
+            "items": [
+              "Rejestr IB / Partnerstwo",
+              "Jak IB generuje dochód"
+            ]
+          }
+        ],
+        "Company": [
+          {
+            "section": "Firma",
+            "items": [
+              "O firmie",
+              "Dokumenty",
+              "Aktualności firmy",
+              "Kontakt",
+              "Kariera"
+            ]
+          }
+        ]
+      }
+    },
+    "slider": {
+      "general-slide": {
+        "title": {
+          "before": "Transakcja",
+          "highlight": "Inteligentniejszy",
+          "after": "Handel Szybciej!"
+        },
+        "text": "Dostęp do światowych rynków, w tym Forex, Zapasy, i CFD, z \nszybkie wykonanie, niskie spread, i analizy rynku w czasie rzeczywistym.",
+        "btn": "Handel teraz"
+      },
+      "top-trader-slide": {
+        "title": {
+          "before": "Kopiowanie strategii",
+          "highlight": "Najlepsi handlowcy",
+          "after": ""
+        },
+        "text": "Uzyskaj dostęp do prawdziwych transakcji ze strony profesjonalistów i ulepsz swój handel.",
+        "btn": "Rozpocznij"
+      },
+      "ten_years_slide": {
+        "title": {
+          "highlight": "Lata",
+          "after": "w obrocie"
+        },
+        "text": "Doświadczenie sprawdzane w czasie. Wiarygodność potwierdzona wynikami.",
+        "btn": "Dołącz do nas."
+      }
+    },
+    "sections": {
+      "advantages_title_before": "Dlaczego Traders",
+      "advantages_title_accent": "Wybierz nas",
+      "advantages": [
+        {
+          "value": "10+",
+          "label": "Lata doświadczenia rynkowego"
+        },
+        {
+          "value": "Instytucjonalne",
+          "label": "Dostawcy płynności"
+        },
+        {
+          "value": "Ultra- szybko",
+          "label": "Wykonanie zamówienia"
+        },
+        {
+          "value": "Wielofunkcyjny składnik aktywów",
+          "label": "Handel"
+        }
+      ],
+      "platform__title": "Legendarna platforma dla sukcesywnego \nForex i CFD trading",
+      "platform__features": [
+        {
+          "title": "Platforma obrotu",
+          "text": "Poziom z naszymi produktami"
+        },
+        {
+          "title": "Handel komórkowy",
+          "text": "Pełna kontrola nad transakcjami w każdej chwili."
+        },
+        {
+          "title": "Ester MetaTrader 4",
+          "text": "Popularne, klasyczne rozwiązanie"
+        },
+        {
+          "title": "Wysoka prędkość i niezawodność",
+          "text": "Pracuje nawet na słabych komputerach."
+        }
+      ],
+      "feature__title": "Dlaczego wybrałeś nas?",
+      "features__items": [
+        {
+          "title": "Instrumenty",
+          "text": "Forex / Spot\nAkcje / Wskaźniki",
+          "icon": "/ static / F- Klucz i Screwdriver.png"
+        },
+        {
+          "title": "Likwidacja: \n200 + Poziom dokładności",
+          "text": "Instytucje finansowe",
+          "icon": "/ static / F- Building Library.png"
+        },
+        {
+          "title": "Pływające rozprzestrzenianie się",
+          "text": "od 0 pips",
+          "icon": "/static/F-Money.png"
+        },
+        {
+          "title": "Limit i poziomy stopu",
+          "text": "= 0",
+          "icon": "/ statyczny / LIMIT I POZIOM STOP"
+        },
+        {
+          "title": "Najszybsze technologie serwera",
+          "text": "o wysokich prędkościach przetwarzania zamówień",
+          "icon": "/static/F-Rocket.png"
+        },
+        {
+          "title": "Zabezpieczenie Banku",
+          "text": "kont handlowych",
+          "icon": "/ static / L- Shield Done.png"
+        }
+      ],
+      "account_types__categories": [
+        {
+          "id": "Standard",
+          "label": "Standard"
+        },
+        {
+          "id": "Pro",
+          "label": "Pro"
+        },
+        {
+          "id": "Tandem",
+          "label": "Tandem"
+        },
+        {
+          "id": "Islamskie",
+          "label": "Islamskie"
+        }
+      ],
+      "accounts__title": "Poznaj opcje naszych kont handlowych",
+      "accounts__btn": "Otwarte konto",
+      "accounts__options": [
+        {
+          "id": "demo",
+          "type": "demo",
+          "title": "Demo",
+          "subtitle": "konto",
+          "description": "Wolny od ryzyka handel z wirtualnymi funduszami, idealny dla początkujących do zbadania rynków.",
+          "features": [
+            "Dźwignia do 1:100",
+            "Spready od 0,0 pipsa",
+            "Nie wymaga się wpłaty"
+          ],
+          "buttonText": "Spróbuj teraz Demo",
+          "isRecommended": true
+        },
+        {
+          "id": "standard",
+          "type": "standard",
+          "title": "Standard",
+          "subtitle": "konto",
+          "description": "Łatwy dostęp do rynków spot z niskimi opłatami i - idealny dla początkujących i aktywnych przedsiębiorców.",
+          "features": [
+            "Dźwignia do 1:100",
+            "Spready od 1,2 pipsa",
+            "Pierwsza wpłata w wysokości 50 USD"
+          ],
+          "buttonText": "Otwarte konto standardowe",
+          "isRecommended": false
+        },
+        {
+          "id": "pro",
+          "type": "pro",
+          "title": "Pro",
+          "subtitle": "konto",
+          "description": "Doświadczyć napiętych spreadów, wyższej dźwigni finansowej i pełnej kontroli nad każdym handlem.",
+          "features": [
+            "Dźwignia do 1:100",
+            "Spready od 0,0 pipsa",
+            "Pierwsza wpłata w wysokości 1000 USD"
+          ],
+          "buttonText": "Handel jak profesjonalista",
+          "isRecommended": false
+        },
+        {
+          "id": "tandem",
+          "type": "tandem",
+          "title": "Tandem",
+          "subtitle": "konto",
+          "description": "Para z partnerem, mentorem lub współprzedsiębiorcą i rosną razem ze strategiami synchronizacji.",
+          "features": [
+            "Dźwignia do 1:100",
+            "Wspólny dostęp do konta",
+            "Real- time trade mirroring"
+          ],
+          "buttonText": "Handel razem",
+          "isRecommended": false
+        },
+        {
+          "id": "islamskie",
+          "type": "islamskie",
+          "title": "Islamskie",
+          "subtitle": "konto",
+          "description": "Wolny od swapu. Shariah-zgodny. Handel bez odsetek, z pełnym dostępem do platformy.",
+          "features": [
+            "Dźwignia do 1:100",
+            "Brak opłat za swap / odsetki",
+            "Dostęp do wszystkich instrumentów handlowych"
+          ],
+          "buttonText": "Otwarte konto islamskie",
+          "isRecommended": false
+        }
+      ],
+      "wide_range__title": "Szeroki zakres produktów",
+      "wide_range__categories": [
+        {
+          "id": "forex",
+          "label": "Forex"
+        },
+        {
+          "id": "metale",
+          "label": "Metale"
+        },
+        {
+          "id": "płyty CD kryptoburtowe",
+          "label": "Płyty CD kryptoburtowe"
+        },
+        {
+          "id": "indeksy",
+          "label": "Indeksy"
+        },
+        {
+          "id": "akcje",
+          "label": "Akcje"
+        },
+        {
+          "id": "energia",
+          "label": "Energia"
+        },
+        {
+          "id": "ETFS",
+          "label": "ETFS"
+        }
+      ],
+      "wide_range_tabs": {
+        "Forex": {
+          "title": "Forex",
+          "description": "Handel 70 duże, drobne i egzotyczne pairs\n waluty z konkurencyjnych warunków handlowych.",
+          "btn": "Forex Trade"
+        },
+        "Metals": {
+          "title": "Metale",
+          "description": "Handel metalowe towary, takie jak złoto, \n Silver & Platinum.",
+          "btn": "Metale handlowe"
+        },
+        "CryptocurrencyCDs": {
+          "title": "Płyty CD kryptoburtowe",
+          "description": "Handel Bitcoin CFD, Ether CFD, Doge CFD\n i więcej Crypto CD i Altcoin CFD ",
+          "btn": "Transakcje CFD kryptoburtowe"
+        },
+        "Indices": {
+          "title": "Indeksy",
+          "description": "Handlowe główne i drobne CD indeks Spot i \nFutures z całego świata.",
+          "btn": "Wskaźniki handlu"
+        },
+        "Shares": {
+          "title": "Akcje",
+          "description": "Tysiące firm publicznych z USA, \n Wielka Brytania i UE dostępne do handlu.",
+          "btn": "Akcje handlowe"
+        },
+        "Energy": {
+          "title": "Energia",
+          "description": "Odkryj możliwości na brytyjskich i amerykańskich umowach Oil\n i Gas Natural Spot i Future.",
+          "btn": "Energia handlowa"
+        },
+        "ETFS": {
+          "title": "ETF",
+          "description": "Dostęp do World of Markets z EFK CFDs- From\n Obligacje do towarów, nieruchomości do zmienności.",
+          "btn": "ETF handlu"
+        }
+      },
+      "four_steps_section": {
+        "title": {
+          "before": "Otwórz konto w",
+          "highlight": "4 proste kroki"
+        },
+        "button": "Otwórz konto",
+        "items": [
+          {
+            "title": "Zarejestruj się",
+            "text": "Wybierz typ konta i wypełnij nasz szybki i bezpieczny formularz aplikacji"
+          },
+          {
+            "title": "Weryfikacja",
+            "text": "Użyj naszego cyfrowego systemu pokładowego do szybkiej weryfikacji"
+          },
+          {
+            "title": "Fundusz",
+            "text": "Finansowanie konta handlowego przy użyciu szerokiej gamy metod finansowania"
+          },
+          {
+            "title": "Transakcja",
+            "text": "Rozpocznij obrót na swoim koncie na żywo i dostęp + 2,100 instrumentów"
+          }
+        ]
+      },
+      "banner_section": {
+        "title": "One World.\nOne Platform.\nOne Konto.",
+        "title_highlight": "Jak zawodowiec!",
+        "tag": "Wielofunkcyjny składnik aktywów",
+        "subtitle": "Niezależnie od tego, czy jesteś początkującym czy profesjonalistą, nasze zaawansowane narzędzia i zasoby pomagają podejmować świadome decyzje handlowe.",
+        "button_primary": "Rozpocznij obrót",
+        "button_secondary": "Spróbuj Konto Demo"
+      },
+      "latest_updates__title": "Ostatnie aktualizacje",
+      "latest_updates__items": [
+        {
+          "title": "Akcje NVIDIA wyniosły 15% po sprawozdaniu",
+          "subtitle": "Chipmaker NVIDIA (NVDA) przedstawił kwartalny raport, który przekroczył wszystkie oczekiwania Wall Street...",
+          "time": "15 min"
+        },
+        {
+          "title": "Tesla ogłosił podział akcji 1:10 - notowania wzrosły o 12%",
+          "subtitle": "Wiadomości wysłały akcje w górę 12%, z Tesla teraz obrotu na 1,180 dolarów za akcję.",
+          "time": "30 min"
+        },
+        {
+          "title": "Bitcoin awarii 12% po SEC ogłasza zakaz stablecoins",
+          "subtitle": "Amerykańska Komisja Papierów Wartościowych i Giełd (SEC) ogłosiła niespodziewane wprowadzenie nowego...",
+          "time": "1 godz."
+        }
+      ],
+      "faqs__form_title": "Potrzebujesz pomocy?",
+      "faqs__form_subtitle": "Odezwiemy się w ciągu dnia.",
+      "faqs__form_placeholders": {
+        "name": "Imię i nazwisko",
+        "email": "Twój email",
+        "description": "Opisz swoje pytanie..."
+      },
+      "faqs__form_button": "Wyślij",
+      "faqs__items": [
+        {
+          "title": "Jak otworzyć konto handlowe?",
+          "description": "Aby otworzyć konto handlowe, po prostu się zaloguj, zweryfikuj swoją tożsamość i wybierz preferowany typ konta."
+        },
+        {
+          "title": "Jaki jest wymagany minimalny wpłatę?",
+          "description": "Minimalny wpłatę różni się w zależności od rodzaju konta. Proszę sprawdzić nasz dział typów kont, aby uzyskać szczegółowe informacje."
+        },
+        {
+          "title": "Czy mogę spróbować platformy bez ryzyka?",
+          "description": "Tak, oferujemy konta demo, gdzie można praktykować handel z wirtualnymi funduszami przed popełnieniem prawdziwych pieniędzy."
+        },
+        {
+          "title": "Czy moje pieniądze są bezpieczne z twoją platformą?",
+          "description": "Oczywiście. Używamy standardowych środków bezpieczeństwa dla przemysłu i przechowujemy fundusze klientów na odrębnych rachunkach."
+        },
+        {
+          "title": "Jakie instrumenty handlowe są dostępne?",
+          "description": "Oferujemy szeroką gamę instrumentów, w tym Forex, CFD, towary, indeksy i kryptowaluty."
+        }
+      ],
+      "accounts__badge_recommended": "POLECANE",
+      "faqs__title": "FAQ",
+      "faqs__dropzone_text": "Przeciągnij 'n' upuść tutaj kilka plików, lub kliknij, aby wybrać pliki",
+      "faqs__dropzone_aria": "Wyślij plik",
+      "faqs__status": {
+        "send_code": "Wyślij kod e- mail",
+        "sending_code": "Wysyłanie kodu...",
+        "resend_code": "Wyślij nowy kod",
+        "resend_after": "Wyślij nowy kod w {seconds}s",
+        "code_placeholder": "8- cyfrowy kod pocztowy",
+        "code_sent": "Sprawdź swój e-mail dla 8-cyfrowy kod.",
+        "code_send_failed": "Nie można wysłać kodu. Spróbuj ponownie.",
+        "email_code_required": "Poproś o kod e-mail, aby zweryfikować swój adres przed wysłaniem formularza.",
+        "invalid_email": "Wpisz adres e-mail, który może odbierać wiadomości.",
+        "invalid_email_code": "Wprowadź najnowszy kod 8-cyfrowy lub poproś o nowy.",
+        "attachment_limits": "PNG, JPEG lub PDF. Do 5 plików, 20 MB razem.",
+        "attachments_invalid": "Wybierz obsługiwane pliki w granicach wysyłania.",
+        "remove_attachments": "Usuń załączniki",
+        "files_selected": "Wybrane pliki {count}",
+        "sending": "Wysyłam...",
+        "sent": "Twoja prośba została wysłana. Odpowiemy e-mailem.",
+        "incomplete": "Wpisz swoje imię, e-mail i wiadomość.",
+        "invalid": "Sprawdź szczegóły i załączniki, a następnie spróbuj ponownie.",
+        "verification_required": "Dokończ kontrolę i spróbuj jeszcze raz.",
+        "verification_failed": "Kontrola bezpieczeństwa nie mogła zostać zakończona.",
+        "retry_verification": "Kontrola bezpieczeństwa w trybie wstecznym",
+        "rate_limited": "Za dużo próśb. Poczekaj kilka minut, zanim spróbujesz ponownie.",
+        "unavailable": "Formularz jest tymczasowo niedostępny.",
+        "failed": "Nie możesz wysłać swojej prośby. Proszę spróbować jeszcze raz.",
+        "cabinet_support": "Wsparcie online jest dostępne w Twojej panelu klienta klienta.",
+        "client_cabinet": "Panel klienta"
+      },
+      "news_row__items": [
+        {
+          "title": "Bitcoin awarii 12% po SEC ogłasza zakaz stablecoins"
+        },
+        {
+          "title": "Tesla ogłosił podział akcji 1:10 - notowania wzrosły o 12%"
+        },
+        {
+          "title": "Dow Jones spada 1,200 punktów po nieoczekiwanym wzroście inflacji w USA"
+        },
+        {
+          "title": "Akcje NVIDIA wyniosły 15% po sprawozdaniu"
+        }
+      ],
+      "helpSection": "Potrzebujesz pomocy? Odwiedź nasz",
+      "helpLinkText": "Sekcja pomocy",
+      "welcomeV2": {
+        "cta": "Spróbujmy.",
+        "slides": [
+          {
+            "line1Prefix": "Transakcja ",
+            "line1Accent": "10 aktywów",
+            "line1Suffix": "klasy od 1",
+            "line2Prefix": "",
+            "line2Accent": "marża",
+            "line2Suffix": " konto",
+            "subtitle": "Jedna platforma dla FX, Crypto, Metale, Towary, Wskaźniki, Zapasy i więcej - z instytucjonalnej realizacji klasy.",
+            "benefits": [
+              "Dostęp do wielu aktywów w jednym strumieniu pracy",
+              "Głęboka płynność i stabilne wypełnienia dla aktywnego obrotu",
+              "Zbudowany na 10 lat doświadczenia firmy"
+            ]
+          },
+          {
+            "line1Prefix": "Instytucjonalne ",
+            "line1Accent": "płynność",
+            "line1Suffix": ".",
+            "line2Prefix": "Czysta egzekucja.",
+            "line2Accent": "",
+            "line2Suffix": "",
+            "subtitle": "Głębokie zagregowane pule płynności przeznaczone do stabilnego napełniania i skalowalnego przepływu zleceń.",
+            "benefits": [
+              "Agregacja płynności Tier- 1",
+              "Głębokość między obiektami"
+            ]
+          },
+          {
+            "line1Prefix": "",
+            "line1Accent": "Szybko",
+            "line1Suffix": " infrastruktura",
+            "line2Prefix": "dla aktywnych ",
+            "line2Accent": "obrót",
+            "line2Suffix": "",
+            "subtitle": "Wysokie prędkości przetwarzania zamówień, poziomy graniczne / stopu 0 - zbudowane dla aktywnego przepływu handlowego.",
+            "benefits": [
+              "Technologie szybkich serwerów",
+              "Ustanowienie instytucjonalnej płynności"
+            ]
+          }
+        ]
+      }
+    },
+    "pages": {
+      "company": {
+        "about": {
+          "title": "O firmie",
+          "intro_1": {
+            "highlight": "Międzynarodowy holding finansowy Ester Holdings Inc.",
+            "text": "- jest stabilną firmą o wysokiej wydajności zarządzania."
+          },
+          "intro_2": "Firma Ester, otwarta na wszystko nowe, jest liderem w tworzeniu i wspieraniu wysokich standardów pracy dla wszystkich rynków finansowych.",
+          "intro_3": "Nasza osobliwość - opłacalne warunki handlowe, wysoka jakość serwisu i bezpieczeństwo prawne.",
+          "intro_4": "W pierwszej kolejności firma prowadzi udaną działalność swoich klientów. Jest to główne kryteria naszego sukcesu.",
+          "intro_5": {
+            "highlight": "Misja firmy Ester",
+            "text": "- świadczenia swoim klientom usług w zakresie wiedzy i doradztwa, które gwarantują im dobrobyt. Jesteśmy uniwersalną firmą finansową, która wspiera wysoką jakość naszej pracy na stabilnej bazie."
+          },
+          "business_model_title": "Model biznesowy",
+          "business_model_subtitle": "Model biznesowy firmy opiera się na przejrzystych i ufnych relacjach z klientem.",
+          "business_model_list": [
+            "Firma otrzymuje kwotowania na platformach ECN od wiodących banków - dostawców płynności i od najlepszych form cen cytaty prądów dla klientów.",
+            "W terminalu handlowym klient może zobaczyć i handlu w najlepszych cenach oferty i poprosić przez każde narzędzie finansowe.",
+            "W wyniku zamówienia klienta wykonywane są ceny tego dostawcy płynności, który w chwili obecnej oferuje najlepszą cenę zakupu lub sprzedaży.",
+            "Nasz Prime Broker dokonuje rozliczeń (wzajemnego uznawania zobowiązań) pomiędzy Spółką a dostawcami płynności bankowej."
+          ],
+          "activity_title": "Obszar działalności",
+          "activity_list": [
+            "Zapewnienie dostępu klientom do prowadzenia operacji handlowych z walutami obcymi i innymi narzędziami finansowymi za pośrednictwem Internetu.",
+            "Konsultacje w kwestiach zarządzania aktywami inwestorów i działalnością inwestycyjną.",
+            "Usługi informacyjne i analityczne.",
+            "Kwalifikowane szkolenia handlowe."
+          ]
+        },
+        "career": {
+          "title": "Kariera",
+          "subtitle": "Obecnie firma poszukuje następujących specjalistów:",
+          "positions": [
+            "ZARZĄDZANIE SPRZEDAŻĄ",
+            "GŁÓWNY DEPARTAMENT ANALITYCZNY"
+          ],
+          "cta": "Jeśli jesteś gotowy na dynamiczny wzrost, jesteś agresywny i w skrócie, wyślij swój raport.",
+          "button": "WYŚLIJ CV"
+        },
+        "news": {
+          "title": "Firma Aktualności",
+          "subtitle": "Aktualizacje firmy, informacje o platformie i ważne ogłoszenia.",
+          "loading": "Ładowanie...",
+          "load_more": "Wczytaj więcej",
+          "items": [
+            {
+              "title": "Akcje NVIDIA wyniosły 15% po sprawozdaniu",
+              "subtitle": "Chipmaker NVIDIA (NVDA) przedstawił kwartalny raport, który przekroczył wszystkie oczekiwania Wall Street...",
+              "time": "15 min"
+            },
+            {
+              "title": "Tesla ogłosił podział akcji 1:10 - notowania wzrosły o 12%",
+              "subtitle": "Wiadomości wysłały akcje w górę 12%, z Tesla teraz obrotu na 1,180 dolarów za akcję.",
+              "time": "30 min"
+            },
+            {
+              "title": "Bitcoin awarii 12% po SEC ogłasza zakaz stablecoins",
+              "subtitle": "Amerykańska Komisja Papierów Wartościowych i Giełd (SEC) ogłosiła niespodziewane wprowadzenie nowego...",
+              "time": "1 godz."
+            },
+            {
+              "title": "Strategie handlowe",
+              "subtitle": "Przepraszam, ten wpis jest dostępny tylko w języku rosyjskim.",
+              "time": "17.04.2024 | 04:04 PM"
+            }
+          ],
+          "button": "Więcej informacji"
+        },
+        "contacts": {
+          "title": "Kontakt",
+          "eyebrow": "Skontaktuj się z Ester",
+          "intro": "Wybierz odpowiedni zespół do zadawania pytań operacyjnych, wniosków finansowych i komunikacji partnerskiej.",
+          "hero_links": [
+            "Wsparcie techniczne",
+            "Finanse",
+            "Wprowadzanie do obrotu"
+          ],
+          "office_title": "Główna siedziba",
+          "office_name": "Ester Holdings Ltd.",
+          "office_address": "Ground Floor, The Sotheby Building, Rodney Village, Rodney Bay, Gros- Islet, Saint Lucia",
+          "office_registration": "Pod numerem rejestracyjnym 2023-00477",
+          "support_label": "Służba wsparcia technicznego:",
+          "support_email": "support{'@'}esterholdings.com",
+          "finance_label": "Usługi finansowe:",
+          "finance_email": "finance{'@'}esterholdings.com",
+          "marketing_label": "Usługi marketingowe:",
+          "marketing_email": "marketing{'@'}esterholdings.com",
+          "process_eyebrow": "Zanim napiszesz",
+          "process_title": "Prześlij wniosek do właściwego zespołu",
+          "process_text": "Prawidłowy kanał pomaga zespołowi szybciej przetwarzać Twoje żądanie i zachować precyzyjną odpowiedź.",
+          "process_steps": [
+            {
+              "title": "Użyj wsparcia dla pytań o platformy",
+              "text": "Pytania dotyczące logowania, panelu klienta, weryfikacji i dostępu do terminala powinny zostać skierowane do zespołu wsparcia."
+            },
+            {
+              "title": "Wykorzystanie środków finansowych na operacje pieniężne",
+              "text": "Do usług finansowych należy przesyłać wnioski o finansowanie, wypłatę i wyjaśnienie płatności."
+            },
+            {
+              "title": "Używanie marketingu na potrzeby biznesowe",
+              "text": "Partnerstwo, media i komunikacja marki powinny być kierowane do zespołu marketingowego."
+            }
+          ]
+        },
+        "documents": {
+          "eyebrow": "Dokumenty prawne",
+          "hero_links": [
+            "Umowa z klientem",
+            "Zasady obrotu",
+            "Procedury operacyjne"
+          ],
+          "contract_facts": [
+            "Prawa i obowiązki",
+            "Finansowanie i wypłatę",
+            "Komunikacja wspierająca"
+          ],
+          "process_eyebrow": "Jak korzystać z dokumentów",
+          "process_title": "Trzymaj kluczowe zasady blisko zanim zaczniesz",
+          "process_text": "Dokumenty pomagają Ci szybko weryfikować warunki konta, operacje handlowe i sposób obsługi wniosków o wsparcie.",
+          "process_steps": [
+            {
+              "title": "Przegląd przepisów",
+              "text": "Sprawdź zasady otwierania pozycji, wymogi dotyczące depozytu zabezpieczającego i szczegóły wykonania zamówienia."
+            },
+            {
+              "title": "Dopasowanie warunków umowy",
+              "text": "Przegląd praw, obowiązków i zasad interakcji między klientem a firmą."
+            },
+            {
+              "title": "Wsparcie dla kontaktów",
+              "text": "Jeśli potrzebujesz wyjaśnienia, wyślij wniosek do swojego panelu klienta lub skontaktuj się z zespołem wsparcia."
+            }
+          ],
+          "title": "Dokumenty",
+          "intro": "Cały proces interakcji z Ester Holdings Inc. jest regulowany przez standardowe dokumenty",
+          "regulations_title": "Przepisy dotyczące kwotowań",
+          "regulations_subtitle": "Rozporządzenia ustalają:",
+          "regulations_list": [
+            "terminy stosowane w operacjach handlowych klienta;",
+            "zasady obrotu marżą;",
+            "zasady otwierania / zamykania, układania / usuwania, zmieniania i wypełniania oczekujących zleceń;",
+            "zamówienie autoryzacji klienta, jak również zamówienie na wykonanie operacji klienta w systemie obrotu MetaTrader 4;",
+            "procedury rozstrzygania sporów itp."
+          ],
+          "contract_title": "Umowa",
+          "contract_description": "Umowa zawiera zasady współpracy klienta i Ester Holdings Inc. Zobowiązania stron w zakresie wypełniania ich zobowiązań są w nim określone.",
+          "button": "Pobierz"
+        }
+      },
+      "partnership": {
+        "title": "Partnerstwo",
+        "subtitle": "Warianty partnerstwa",
+        "button_agent": "PROGRAM AGENTA",
+        "button_franchising": "FRANCHISING",
+        "intro_1": {
+          "highlight": "Zostań partnerem Ester i uzyskać dochód razem z marką"
+        },
+        "intro_2": {
+          "highlight": "Ester Holdings Inc.",
+          "text": "- stabilna firma z wysoce wydajnym zarządzaniem. Firma Ester Holdings jest otwarta na wszystko nowe, jest liderem w tworzeniu i wspieranie wysokich standardów pracy na całym rynku finansowym."
+        },
+        "intro_3": "Oferujemy możliwość budowy własnej działalności pod marką międzynarodowej firmy Ester Holdings w dziedzinie handlu internetowego. Pospiesz się, aby być pierwszym w swoim mieście, otworzyć biuro Ester Holdings, i uzyskać najbardziej opłacalne warunki współpracy, i główny ważny, wysoki poziom dochodów.",
+        "offer_title": "Oferujemy",
+        "offer_list": [
+          "do pracy pod naszą marką;",
+          "gotowy model, dający dochód;",
+          "rozwiązania techniczne zapewniające wygodną pracę;",
+          "opłacalne warunki współpracy;",
+          "wsparcie techniczne poprzez otwarcie biur przedstawicielskich;",
+          "24/7 wsparcie naszych najlepszych specjalistów."
+        ],
+        "agent_title": "Program agenta",
+        "agent_description": "Uzyskaj dochody z działalności handlowej zaangażowanych klientów! Obecnie jest to łatwe dzięki dynamicznie rosnącej liczbie użytkowników Internetu. Najważniejszym priorytetem firmy Ester Holdings jest wysoki poziom obsługi jakości i tworzenia relacji długoterminowych. To jest to, co pozwoli Ci nie być uczestnikiem rynku Forex, aby uzyskać stały dochód jako prowizje z działalności handlowej zaangażowanych członków.",
+        "agent_how_title": "Jak to działa?",
+        "agent_how_list": [
+          "Przyprowadź nowych klientów do nas",
+          "Są zarejestrowane i zarobią pieniądze.",
+          "Dostaniesz prowizje z ich zysku"
+        ],
+        "agent_how_cta": "WIĘCEJ CELNYCH - WIĘCEJ PROFIT",
+        "franchising_title": "Franchising",
+        "franchising_description_1": "Partnerzy firmy Ester Holdings otrzymują kompleksowe wsparcie i indywidualne podejście od naszych doświadczonych specjalistów. Możemy wybrać rozwiązania odpowiadające Państwa rzeczywistym potrzebom i osobistym celom. Pamiętaj, że pozytywny wizerunek i nienaganna reputacja naszej firmy również działa dla Ciebie.",
+        "franchising_description_2": "Franchising z Ester Holdings - jest okazją do otwarcia biura firmy w Twoim mieście i pracy pod marką jednego z największych brokerów na świecie. Otrzymasz rozwiniętą technologię biznesową i kompleksowe wsparcie naszych specjalistów.",
+        "franchising_business_title": "Otwarcie firmy z Ester Holdings:",
+        "franchising_business_list": [
+          "Spółka otrzymuje spread poprzez realizowanie operacji handlowych. Będziesz% rozprzestrzeniania swoich klientów.",
+          "Dodatkowo otrzymasz wszystkie dochody z dostarczania usług informacyjnych i doradczych, przedstawione w biurze."
+        ],
+        "franchising_how_title": "Jak to zrobić?",
+        "franchising_how_list": [
+          "Wyślij aplikację",
+          "Wybieramy dla Ciebie najlepsze rozwiązanie",
+          "Pomagamy go wprowadzić.",
+          "Szkolenia i wsparcie"
+        ],
+        "button_receive": "OTRZYMAĆ FRANCUSKĘ",
+        "generate_income_title": "Jak IB generuje dochód",
+        "register_ib_title": "Rejestr IB / Partnerstwo"
+      },
+      "trading": {
+        "account_overview_title": "Przegląd konta",
+        "account_replenishment_title": "Zasilenie konta",
+        "economic_calendar_title": "Kalendarz gospodarczy",
+        "for_investor_title": "Dla inwestora",
+        "for_trader_title": "Dla tradera",
+        "market_instruments_title": "Narzędzia",
+        "market_instruments_text": [
+          "Wszystkie pary walut spread w terminalu handlowym firmy Ester Holdings są międzybankowe. Spready są tworzone z pomocą agregatora obrotu, który wybiera najlepsze ceny, od dostawców płynności w każdym obecnym momencie. Zapewniamy najlepszą płynność na rynku Forex. Swap oznacza płatność przez uczestników rynku, aby przenieść pozycję do następnego dnia.",
+          "Proces przekazywania pozycji otwartych do następnego dnia jest przeprowadzany dla wszystkich pozycji, które pozostają otwarte na czas 23:59:59 do 00:00:00 mierzony przez serwer Firmy. W celu przeniesienia pozycji do następnego dnia, rachunek klienta może zostać uznany lub obciążony swapami na takich pozycjach.",
+          "Rozmiary swapów oraz sposób ich kredytowania / obciążania są określone w odpowiednich specyfikacjach.",
+          "W okresie bankowca z 23:55 do 00:05 (czas GMT) płynność jest zmniejszona, możliwe jest zwiększenie rozprzestrzeniania i czasu przetwarzania zleceń klienta.",
+          "Dostęp do strony internetowej i / lub platformy i korzystanie z niej stanowi akceptację niniejszych Warunków Handlowych oraz wszelkich innych informacji prawnych i oświadczeń zawartych na tej samej stronie. Ester może zmienić niniejsze warunki obrotu w dowolnym momencie i bez wcześniejszego powiadomienia. Twój stały dostęp do strony internetowej i / lub platformy i korzystanie z niej stanowi akceptację niniejszych Warunków Handlowych w wersji zmienionej."
+        ],
+        "market_news_title": "Nowości rynkowe",
+        "market_news_items": [
+          {
+            "title": "Jak skutecznie zarządzać ryzykiem w handlu",
+            "subtitle": "Handel jest niezaprzeczalnie ekscytującą i potencjalnie dochodową działalnością. Jednak sukces w tej dziedzinie wymaga nie tylko zdolności do analizy rynku i...",
+            "time": "4.06.2024 | 01:40 PM"
+          },
+          {
+            "title": "Kiedy zamienić demo na prawdziwe konto?",
+            "subtitle": "Przepraszam, ten wpis jest dostępny tylko w języku rosyjskim.",
+            "time": "17.05.2024 | 11:00 AM"
+          },
+          {
+            "title": "Legendarny inwestor Warren Buffett",
+            "subtitle": "Przepraszam, ten wpis jest dostępny tylko w języku rosyjskim.",
+            "time": "5.05.2024 | 11:00 AM"
+          },
+          {
+            "title": "Strategie handlowe",
+            "subtitle": "Przepraszam, ten wpis jest dostępny tylko w języku rosyjskim.",
+            "time": "17.04.2024 | 04:04 PM"
+          }
+        ],
+        "mt4_title": "MT4",
+        "mt4_subtitle": "Pobierz terminal handlowy i zacznij zarabiać",
+        "mt4_button": "DOWNLOAD MT- 4",
+        "mt4_about_title": "O platformie",
+        "mt4_about_text": "MetaTrader 4 - najpopularniejsza platforma handlowa na świecie. Dzięki wieloletniemu doświadczeniu pracy z tą platformą oraz aktywnemu uczestnictwu w jej rozwoju zapewniamy Państwu najbardziej opłacalne i komfortowe warunki.",
+        "mt4_about_highlight": "Ponieważ MetaTrader 4 jest:",
+        "mt4_features": [
+          "łatwy i zrozumiały interfejs z różnymi narzędziami analizy technicznej;",
+          "możliwość handlu smartfonami, Ipadami i PDA;",
+          "budowanie języka programowania MQL4, umożliwiającego tworzenie własnych doradców handlowych i wskaźników;",
+          "dostęp do płynności międzybankowej przy pomocy technologii MT4 Bridge, wykonanie bez ponownych notowań (No Dealing Desk);"
+        ],
+        "mt4_requirements_title": "WYMOGI SYSTEMU:",
+        "mt4_requirements_text": "Windows XP i wyższe.",
+        "mt4_requirements_link": "Instrukcja dotycząca systemu operacyjnego Mac",
+        "platform_title": "Platforma",
+        "traders_blog_title": "Blog Tradera",
+        "traders_blog_subtitle": "Praktyczne spostrzeżenia rynkowe, handel edukacją i materiałami platformowymi dla przedsiębiorców.",
+        "traders_blog_empty": "Nie opublikowano jeszcze żadnych blogów handlowych.",
+        "traders_blog_items": [
+          {
+            "title": "Jak skutecznie zarządzać ryzykiem w handlu",
+            "subtitle": "Handel jest niezaprzeczalnie ekscytującą i potencjalnie dochodową działalnością. Jednak sukces w tej dziedzinie wymaga nie tylko zdolności do analizy rynku i...",
+            "time": "4.06.2024 | 01:40 PM"
+          },
+          {
+            "title": "Kiedy zamienić demo na prawdziwe konto?",
+            "subtitle": "Przepraszam, ten wpis jest dostępny tylko w języku rosyjskim.",
+            "time": "17.05.2024 | 11:00 AM"
+          },
+          {
+            "title": "Legendarny inwestor Warren Buffett",
+            "subtitle": "Przepraszam, ten wpis jest dostępny tylko w języku rosyjskim.",
+            "time": "5.05.2024 | 11:00 AM"
+          },
+          {
+            "title": "Strategie handlowe",
+            "subtitle": "Przepraszam, ten wpis jest dostępny tylko w języku rosyjskim.",
+            "time": "17.04.2024 | 04:04 PM"
+          }
+        ],
+        "trading_conditions_title": "Warunki obrotu",
+        "trading_hub_title": "Tradings HUB",
+        "tandem_trading_title": "Tandem Trading",
+        "withdrawal_funds_title": "Wypłata środków"
+      }
+    },
+    "footer": {
+      "description": "Głównym celem Ester jest stworzenie najlepszych i najbardziej przejrzystych warunków dla handlowców detalicznych i korporacyjnych.",
+      "legal_documents": {
+        "title": "Informacje prawne",
+        "risks": "Informacja o ryzyku",
+        "offer": "Oferta publiczna",
+        "privacy": "Polityka prywatności"
+      },
+      "trading": {
+        "title": "Handel",
+        "items": [
+          "Przegląd konta",
+          "Rynki",
+          "Platforma",
+          "Warunki handlu",
+          "Tandem trading"
+        ]
+      },
+      "partnership": {
+        "title": "Partnerstwo",
+        "items": [
+          "Rejestr IB / Partnerstwo",
+          "Jak IB generuje dochód"
+        ]
+      },
+      "company": {
+        "title": "Firma",
+        "items": [
+          "O firmie",
+          "Dokumenty",
+          "Aktualności firmy",
+          "Kontakt",
+          "Kariera"
+        ]
+      },
+      "legal": {
+        "company_name": "Ester Holdings Ltd.",
+        "company_address": "Ground Floor, The Sotheby Building, Rodney Village, Rodney Bay, Gros- Islet, Saint Lucia, pod numerem rejestracyjnym 2023-00477",
+        "support_service_label": "Usługa wsparcia:",
+        "support_service_email": "support{'@'}esterholdings.com",
+        "support_telegram": "Wsparcie dla EsterHoldings",
+        "finance_service_label": "Usługi finansowe:",
+        "finance_service_email": "finance{'@'}esterholdings.com",
+        "marketing_service_label": "Usługi marketingowe:",
+        "marketing_service_email": "marketing{'@'}esterholdings.com",
+        "risk_warning": "Inwestorzy posiadają wysoki poziom ryzyka, a obrót na rynkach finansowych może nie być odpowiedni dla wszystkich inwestorów, ponieważ może dojść do utraty całego zainwestowanego kapitału.",
+        "restricted_info": "Informacje na tej stronie nie są skierowane do rezydentów w żadnym kraju lub jurysdykcji, w przypadku gdy taka dystrybucja lub wykorzystanie byłyby sprzeczne z lokalnymi przepisami ustawowymi lub wykonawczymi.",
+        "restricted_countries": "Mieszkańcy i obywatele USA, Iranu, Korei Północnej i Rosji nie mogą korzystać z usług serwisu.",
+        "age_requirement": "Aby zarejestrować konto w Ester, musisz mieć co najmniej 18 lat lub osiągnął wiek większości zgodnie z prawem swojego kraju. Tworząc konto potwierdzasz, że rejestrujesz się z własnej inicjatywy.",
+        "compliance": "Ester nie kieruje swoich usług lub treści strony internetowej do użytkowników z krajów, w których ich wykorzystanie jest zabronione na mocy prawa lokalnego. Jeżeli użytkownik ma dostęp do strony internetowej z kraju objętego ograniczeniami, ponosi wyłączną odpowiedzialność za przestrzeganie obowiązujących przepisów. Spółka nie gwarantuje również, że dostarczone informacje spełniają wymogi wszystkich jurysdykcji.",
+        "copyright": "Własność intelektualna należy do Ester Holdings Ltd. © 2025 Wszelkie prawa zastrzeżone"
+      }
+    }
+  },
+  "apiMessages": {
+    "unauthorized": "Nieautoryzowane",
+    "forbidden": "Zakazane",
+    "validationError": "Błąd potwierdzający.",
+    "methodNotAllowed": "Metoda niedozwolona.",
+    "notFound": "Nie znaleziono.",
+    "mt4RequestFailed": "Prośba MT4 nie powiodła się.",
+    "requiredField": "To pole jest wymagane.",
+    "paymentDetailCreated": "Szczegóły płatności utworzone pomyślnie.",
+    "paymentDetailUpdated": "Szczegóły płatności zaktualizowane pomyślnie.",
+    "paymentDetailDeleted": "Szczegóły płatności zostały usunięte pomyślnie.",
+    "paymentDetailRestored": "Szczegóły płatności przywrócone pomyślnie.",
+    "paymentDetailNotFound": "Nie znaleziono szczegółów płatności.",
+    "accountCreated": "Konto utworzone pomyślnie.",
+    "invalidCallbackSignature": "Nieprawidłowy podpis zwrotny."
+  }
+}

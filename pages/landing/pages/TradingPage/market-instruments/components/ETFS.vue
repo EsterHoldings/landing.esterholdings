@@ -14,7 +14,7 @@
         <div>
           <UiButtonDefault state="primary">
             {{
-              t("landing.sections.wide_range_tabs.etfs.btn")
+              t("landing.sections.wide_range_tabs.ETFS.btn")
             }}</UiButtonDefault
           >
         </div>

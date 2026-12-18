@@ -10,7 +10,7 @@ const fallbackSeoPayload = (): LandingSeoPayload => ({
     url: "https://esterholdings.space",
     default_image_url: "/favicon/favicon-512x512.png",
   },
-  locales: ["en", "ru", "uk"],
+  locales: ["en", "ru", "uk", "pl", "ro"],
   defaults: [
     {
       locale: "en",
@@ -49,7 +49,7 @@ export async function useLandingSeo(): Promise<void> {
   );
 
   const payload = computed(() => data.value || fallbackSeoPayload());
-  const localeCodes = computed(() => (payload.value.locales?.length ? payload.value.locales : ["en", "ru", "uk"]));
+  const localeCodes = computed(() => (payload.value.locales?.length ? payload.value.locales : ["en", "ru", "uk", "pl", "ro"]));
   const currentLocale = computed(() => String(locale.value || "en"));
   const normalizedPath = computed(() => normalizeRoutePath(route.path, localeCodes.value));
   const siteUrl = computed(() =>

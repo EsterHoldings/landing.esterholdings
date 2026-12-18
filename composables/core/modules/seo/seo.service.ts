@@ -29,7 +29,7 @@ export class SeoService {
         url: "https://esterholdings.space",
         default_image_url: "/favicon/favicon-512x512.png",
       },
-      locales: ["en", "ru", "uk"],
+      locales: ["en", "ru", "uk", "pl", "ro"],
       defaults: [
         {
           locale: "en",

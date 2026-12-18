@@ -406,6 +406,148 @@
         "Blockchain load can affect the final time until funds appear in the receiving wallet.",
       ],
     },
+    pl: {
+      heroEyebrow: "Warunki obrotu",
+      heroTitle: "Wypłata środków",
+      heroText:
+        "Wypłaty są wymagane z panelu klienta i przeglądane przez finanse przed wysłaniem przelewu krypto. Użyj tych samych czterech obsługiwanych szyn kryptograficznych, aby uzyskać szczegóły wypłaty.",
+      heroImageAlt: "Żądanie wypłaty estera i interfejs transferu krypto",
+      heroBadges: ["Ręczne zatwierdzanie finansowania", "4 metody kryptograficzne", "Od minut do 3 dni bankowych"],
+      benefitsLabel: "Korzyści dotyczące wypłat",
+      benefits: [
+        {
+          title: "Zatwierdzenie pierwsze",
+          text: "Wniosek o wypłatę jest sprawdzany przed wysłaniem środków, co chroni salda i kontroluje operacje finansowe.",
+        },
+        {
+          title: "Transfer krypto",
+          text: "Portfel odbiorczy musi obsługiwać dokładny składnik aktywów i sieć wybraną w panelu klienta.",
+        },
+        {
+          title: "Czas przetwarzania",
+          text: "Po przeglądzie, przetwarzanie może trwać od kilku minut do 3 dni bankowych w zależności od kontroli i stanu sieci.",
+        },
+      ],
+      methodsEyebrow: "Dostępne metody wypłaty",
+      methodsTitle: "Wypłata przez te same obsługiwane szyny kryptograficzne",
+      methodsText:
+        "Panel klienta zbiera szczegóły portfela i pokazuje dokładną metodę płatności. Użyj tylko portfeli, które obsługują wybraną sieć.",
+      labels: { network: "Sieć", asset: "Asset", crediting: "Przelew" },
+      methodNetworks: ["TRON / TRC20", "Ethereum / ERC20", "Sieć wyświetlana w panelu klienta", "Bitcoin"],
+      methodTransfer: "Po zatwierdzeniu finansowania",
+      methodNotes: [
+        "Wprowadź tylko portfel, który akceptuje USDT na TRC20.",
+        "Wprowadź tylko portfel Ethereum, który akceptuje ERC20 USDT.",
+        "Korzystanie z sieci USDC pokazanej w formularzu wypłaty.",
+        "Wpisz tylko poprawny adres portfela Bitcoin.",
+      ],
+      flowEyebrow: "Proces wypłaty",
+      flowTitle: "Od wniosku do przekazania wychodzącego",
+      flowText:
+        "Zespół finansowy dokonuje przeglądu wniosku, sprawdza szczegóły, a następnie przetwarza wypłatę za pomocą wybranej metody kryptograficznej.",
+      steps: [
+        {
+          title: "Otwórz panel klienta",
+          text: "Zaloguj się i sprawdź, czy status weryfikacji pozwala na operacje finansowe.",
+        },
+        {
+          title: "Utwórz wniosek o wypłatę",
+          text: "Wybierz konto handlowe, kwotę i jedną z dostępnych metod krypto.",
+        },
+        {
+          title: "Podaj szczegóły portfela",
+          text: "Dodaj adres dokładnej sieci i przejrzyj wszystkie szczegóły przed złożeniem.",
+        },
+        {
+          title: "Oczekiwanie na zatwierdzenie finansowania",
+          text: "Zespół sprawdza status konta, żąda szczegółów i ewentualnych dodatkowych potrzeb weryfikacyjnych.",
+        },
+        {
+          title: "Otrzymuj transfer",
+          text: "Po zatwierdzeniu wypłata jest wysyłana, a ostateczne przybycie zależy od potwierdzenia blokady łańcucha.",
+        },
+      ],
+      detailsEyebrow: "Ważne szczegóły",
+      detailsTitle: "Co może wpływać na przetwarzanie wypłaty",
+      detailsActionText: "Otwarte wypłaty w panelu klienta",
+      detailsItems: [
+        "Nieprawidłowe dane portfela lub sieci mogą opóźnić wypłatę lub sprawić, że nie będzie można jej odzyskać.",
+        "Przed zatwierdzeniem finansowania można zażądać dodatkowej weryfikacji.",
+        "Panel klienta pokazuje aktywną metodę płatności, ograniczenia i status żądania.",
+        "Obciążenie łańcuchem blokującym może mieć wpływ na ostateczny czas aż do pojawienia się funduszy w portfelu odbioru.",
+      ],
+    },
+    ro: {
+      heroEyebrow: "Condiții de tranzacționare",
+      heroTitle: "Retragerea fondurilor",
+      heroText:
+        "Retragerile sunt solicitate din partea cabinetului și revizuite prin finanțare înainte de a fi trimis un transfer cripto. Utilizați aceleași patru șine cripto acceptate pentru detalii de retragere.",
+      heroImageAlt: "Cerere de retragere ester și interfață de transfer cripto",
+      heroBadges: ["Aprobarea finanțării manuale", "4 metode de cripto", "De la minute la 3 zile bancare"],
+      benefitsLabel: "Avantajele retragerilor",
+      benefits: [
+        {
+          title: "Omologarea mai întâi",
+          text: "O cerere de retragere este verificată înainte de trimiterea fondurilor; acest lucru protejează soldurile și menține operațiunile financiare controlate.",
+        },
+        {
+          title: "Transfer Cripto",
+          text: "Portofelul de primire trebuie să sprijine activul exact și rețeaua selectată în cabinet.",
+        },
+        {
+          title: "Timpul de procesare",
+          text: "După revizuire, prelucrarea poate dura de la câteva minute la 3 zile bancare în funcție de controale și starea rețelei.",
+        },
+      ],
+      methodsEyebrow: "Metode de retragere disponibile",
+      methodsTitle: "Retrageți-vă prin aceleași șine cripto susținute",
+      methodsText:
+        "Cabinetul colectează detalii despre portofel și arată metoda exactă de plată. Utilizați numai portofelele care susțin rețeaua selectată.",
+      labels: { network: "Rețea", asset: "Asset", crediting: "Transfer" },
+      methodNetworks: ["TRON / TRC20", "Ethereum / ERC20", "Rețea afișată în cabinet", "Bitcoin"],
+      methodTransfer: "După aprobarea finanțării",
+      methodNotes: [
+        "Introduceți doar un portofel care acceptă USDT pe TRC20.",
+        "Introduceți doar un portofel Ethereum care acceptă ERC20 USDT.",
+        "Utilizați rețeaua USDC indicată în formularul de retragere.",
+        "Introduceți doar o adresă validă de portofel Bitcoin.",
+      ],
+      flowEyebrow: "Procesul de retragere",
+      flowTitle: "De la cerere la transfer de ieșire",
+      flowText:
+        "Echipa financiară analizează cererea, verifică detaliile și apoi procesează plata prin metoda cripto selectată.",
+      steps: [
+        {
+          title: "Deschide portalul clientului",
+          text: "Autentifică-te și verifică dacă starea de verificare permite operațiunile financiare.",
+        },
+        {
+          title: "Creează o cerere de retragere",
+          text: "Alegeți contul de tranzacționare, suma și una dintre metodele de cripto disponibile.",
+        },
+        {
+          title: "Introduceți detaliile portofelului",
+          text: "Adăugați adresa pentru rețeaua exactă și revizuiți toate detaliile înainte de a depune.",
+        },
+        {
+          title: "Așteptați aprobarea finanțelor",
+          text: "Echipa verifică starea contului, solicită detalii și eventualele nevoi suplimentare de verificare.",
+        },
+        {
+          title: "Primiți transferul",
+          text: "După aprobare, plata este trimisă, iar sosirea finală depinde de confirmarea blockchain.",
+        },
+      ],
+      detailsEyebrow: "Detalii importante",
+      detailsTitle: "Ce poate influența procesarea retragerii",
+      detailsActionText: "Retrageri deschise în cabinet",
+      detailsItems: [
+        "Detaliile incorecte ale portofelului sau ale rețelei pot întârzia plata sau pot fi nerecuperabile.",
+        "Verificarea suplimentară poate fi solicitată înainte de aprobarea finanțării.",
+        "Cabinetul prezintă metoda de plată activă, limitele și statutul cererii.",
+        "Încărcătura în lanț poate afecta timpul final până când fondurile apar în portofelul primitor.",
+      ],
+    },
     uk: {
       heroEyebrow: "Умови торгівлі",
       heroTitle: "Виведення коштів",

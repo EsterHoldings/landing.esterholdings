@@ -125,6 +125,18 @@ export default defineNuxtConfig({
         name: "中文",
         file: "zh.json",
       },
+      {
+        code: "pl",
+        iso: "pl-PL",
+        name: "Polski",
+        file: "pl.json",
+      },
+      {
+        code: "ro",
+        iso: "ro-RO",
+        name: "Română",
+        file: "ro.json",
+      },
     ],
     fallbackLocale: "en",
     defaultLocale: "en",
