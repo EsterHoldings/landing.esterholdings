@@ -198,6 +198,7 @@
 </template>
 
 <script setup lang="ts">
+  import { withHumanCheck } from "~/utils/withHumanCheck";
   import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
   import { useRuntimeConfig } from "nuxt/app";
   import { useI18n } from "vue-i18n";
@@ -408,14 +409,13 @@
     formState.value.status = "";
 
     try {
-      const response = await $fetch<EmailCodeTiming | { data: EmailCodeTiming }>(
-        apiUrl("/public/support/email-verification"),
-        {
+      const response = await withHumanCheck(token =>
+        $fetch<EmailCodeTiming | { data: EmailCodeTiming }>(apiUrl("/public/support/email-verification"), {
           method: "POST",
           retry: false,
           headers: supportHeaders.value,
-          body: { email, locale: locale.value, website: formData.value.website },
-        }
+          body: { email, locale: locale.value, website: formData.value.website, human_check: token },
+        })
       );
       const timing = "data" in response ? response.data : response;
       if (!Number.isFinite(timing.expires_in) || timing.expires_in <= 0 || !Number.isFinite(timing.resend_after)) {
@@ -495,11 +495,14 @@
     formData.value.files.forEach(file => payload.append("files[]", file));
 
     try {
-      await $fetch(apiUrl("/public/support/tickets"), {
-        method: "POST",
-        body: payload,
-        retry: false,
-        headers: supportHeaders.value,
+      await withHumanCheck(token => {
+        if (token) payload.set("human_check", token);
+        return $fetch(apiUrl("/public/support/tickets"), {
+          method: "POST",
+          body: payload,
+          retry: false,
+          headers: supportHeaders.value,
+        });
       });
 
       formData.value = { name: "", email: "", description: "", website: "", files: [] };
