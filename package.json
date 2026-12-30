@@ -7,7 +7,7 @@
     "dev": "NODE_OPTIONS=--max-old-space-size=4096 nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "test:security": "node --test utils/sanitizeNewsHtml.test.mjs utils/publicArticlePath.test.mjs",
+    "test:security": "node --test utils/sanitizeNewsHtml.test.mjs utils/publicArticlePath.test.mjs utils/legacyThemeScript.test.mjs",
     "postinstall": "nuxt prepare",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
